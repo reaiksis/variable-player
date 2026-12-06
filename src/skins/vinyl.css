@@ -1,0 +1,297 @@
+/* Винил — джазовый конверт 50–60-х. Двухкрасочная печать (кирпич + горчица + петроль) на слоистой бумаге,
+   линейки двойной чертой, конденсированный гротеск для заголовков, засечки для текста.
+   Фирменный приём: несовмещение красок — цветная тень со смещением 2px под заголовком и логотипом.
+   Всё плоско: ни стекла, ни blur, ни глянца, ни размытых теней. */
+
+html[data-skin='vinyl'] {
+  --brick: var(--accent); --mustard: var(--accent2);
+  --petrol: #1f4a55; --misreg: #d29a1c; --paper-hi: rgba(255,250,232,.38); --paper-lo: rgba(60,40,20,.16);
+  --ink: rgb(var(--fg));
+  --cond-w: 600;
+  --rule: 1.5px solid rgb(var(--fg)); --hair: 1px solid var(--line);
+  --dbl: inset 0 0 0 3px var(--surface), inset 0 0 0 4.5px rgba(var(--fg), .6);
+  --dbl2: inset 0 0 0 3px var(--surface-2), inset 0 0 0 4.5px rgba(var(--fg), .6);
+  --vinyl: #0f0d0b; --vinyl-groove: #1c1915;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25 0 0 0 0 .17 0 0 0 0 .08 0 0 0 .75 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* пятна старой бумаги: одна карта на всё окно, растянута без повтора — швов нет */
+  --wear: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='xMidYMid slice'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .14 0 0 0 .9 -.38'/></filter><rect width='1000' height='1000' filter='url(%23w)'/></svg>");
+  /* волокна: редкие короткие штрихи, как в небелёной бумаге */
+  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9 .045' numOctaves='1' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 9 -7.4'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --grain-op: .16; --grain-blend: multiply; --wear-op: .4; --edge-burn: rgba(120,80,30,.32);
+  --tape: #d29a1c; --on-tape: #261c10;
+}
+html[data-skin='vinyl'][data-theme='dark'] {
+  --petrol: #4f8794; --misreg: #8e5a22; --paper-hi: rgba(255,240,200,.05); --paper-lo: rgba(0,0,0,.4);
+  --vinyl: #070605; --vinyl-groove: #17140f;
+  --grain-op: .14; --grain-blend: screen; --wear-op: .5;
+  --tape: #c19330; --on-tape: #17120b;
+}
+html[data-skin='vinyl'] body { letter-spacing: 0; font-family: var(--font); }
+
+/* ---- бумага ---- */
+html[data-skin='vinyl'] #bg { background: var(--base); }
+html[data-skin='vinyl'] .lay-mesh, html[data-skin='vinyl'] .lay-cover, html[data-skin='vinyl'] .bg-dim, html[data-skin='vinyl'] .bg-grain { display: none !important; }
+html[data-skin='vinyl'] #bg::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--wear-op); mix-blend-mode: multiply;
+  background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, var(--edge-burn) 100%), var(--wear) center / cover no-repeat; }
+html[data-skin='vinyl'][data-theme='dark'] #bg::before { mix-blend-mode: normal; opacity: 1; background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 50%, rgba(0,0,0,.45) 100%); }
+html[data-skin='vinyl'] #bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--grain-op); mix-blend-mode: var(--grain-blend); background-image: var(--fibre), var(--grain); background-size: 480px, 220px; }
+
+/* ---- плашки: плоская заливка, зерно, двойная линейка ---- */
+html[data-skin='vinyl'] .glass,
+html[data-skin='vinyl'][data-translucent] .glass { background-color: var(--surface) !important; background-image: var(--grain) !important; background-blend-mode: multiply; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: var(--dbl); border: var(--rule); border-radius: calc(var(--r) * 1); }
+
+html[data-skin='vinyl'] .sidebar, html[data-skin='vinyl'] .dock { border-radius: calc(var(--r) * 1); }
+html[data-skin='vinyl'][data-float='false'] .sidebar, html[data-skin='vinyl'][data-float='false'] .dock { box-shadow: var(--dbl); border-width: 0; }
+html[data-skin='vinyl'][data-float='false'][data-nav='left'] .sidebar { border-right: var(--rule); }
+html[data-skin='vinyl'][data-float='false'][data-nav='right'] .sidebar { border-left: var(--rule); }
+html[data-skin='vinyl'][data-float='false'][data-nav='top'] .sidebar { border-bottom: var(--rule); }
+html[data-skin='vinyl'][data-float='false'][data-dock='bottom'] .dock { border-top: var(--rule); }
+html[data-skin='vinyl'][data-float='false'][data-dock='top'] .dock { border-bottom: var(--rule); }
+html[data-skin='vinyl'] .drawer, html[data-skin='vinyl'] .menu, html[data-skin='vinyl'] .modal { background-color: var(--surface-2) !important; box-shadow: var(--dbl2); }
+html[data-skin='vinyl'] .drawer { box-shadow: var(--dbl2), -6px 0 0 rgba(0,0,0,.18); }
+html[data-skin='vinyl'] .menu { animation: none; box-shadow: var(--dbl2), 4px 4px 0 rgba(var(--fg), .85); }
+html[data-skin='vinyl'] .modal-wrap { background: rgba(38,29,21,.55); }
+html[data-skin='vinyl'][data-theme='dark'] .modal-wrap { background: rgba(0,0,0,.7); }
+html[data-skin='vinyl'] .glass-soft { background: transparent; box-shadow: none; border: 1.5px solid rgba(var(--fg), .75); border-radius: calc(var(--r) * 1); }
+html[data-skin='vinyl'] .search:focus-within { background: var(--field); box-shadow: none; border-color: var(--accent); }
+html[data-skin='vinyl'] :focus-visible { outline: 2px solid var(--petrol); outline-offset: 2px; border-radius: calc(var(--r) * 1); }
+html[data-skin='vinyl'] ::-webkit-scrollbar-thumb { background: rgba(var(--fg), .5); border-radius: 0; border: 3px solid transparent; background-clip: content-box; }
+html[data-skin='vinyl'] ::-webkit-scrollbar-thumb:hover { background: var(--accent); border: 3px solid transparent; background-clip: content-box; }
+
+/* ---- окно / бренд ---- */
+html[data-skin='vinyl'] .brand-name { font-family: var(--display); font-weight: var(--cond-w); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: var(--t1); text-shadow: 1.5px 1.5px 0 var(--misreg); }
+html[data-skin='vinyl'] .wb { border-radius: calc(var(--r) * 1); }
+html[data-skin='vinyl'] .wb:hover { background: rgb(var(--fg)); color: var(--base); }
+html[data-skin='vinyl'] .wb-close:hover { background: var(--accent); color: var(--on-accent); }
+
+/* ---- навигация ---- */
+html[data-skin='vinyl'] .nav-item { border-radius: calc(var(--r) * 1); font-family: var(--display); font-weight: var(--cond-w); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--t2); }
+html[data-skin='vinyl'] .nav-item:hover { background: rgba(var(--fg), .07); color: var(--accent); }
+html[data-skin='vinyl'] .nav-item.active { background: rgb(var(--fg)); color: var(--base); box-shadow: 2px 2px 0 var(--accent); }
+html[data-skin='vinyl'] .nav-item.active:hover { background: rgb(var(--fg)); color: var(--base); }
+html[data-skin='vinyl'] .nav-item.active .ic { color: var(--tape); }
+html[data-skin='vinyl'] .nav-item.drop-on { background: var(--accent); color: var(--on-accent); }
+html[data-skin='vinyl'] .nav-item em { font-family: var(--font); font-style: italic; font-size: 12px; }
+html[data-skin='vinyl'] .nav-item.active em { color: var(--base); opacity: .75; }
+html[data-skin='vinyl'] .side-head { font-family: var(--display); font-size: 12px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--petrol); border-bottom: 1px solid var(--line); }
+html[data-skin='vinyl'] .pl-list .nav-item { height: 34px; }
+
+/* ---- шапка раздела: надпись на корешке ---- */
+html[data-skin='vinyl'] .view-head { align-items: flex-end; padding: 6px 12px 12px 14px; gap: 16px; }
+html[data-skin='vinyl'] .vh-text h1 { font-family: var(--display); font-weight: var(--cond-w); font-size: clamp(34px, 5vw, 66px); line-height: 1; letter-spacing: .035em; text-transform: uppercase; padding-bottom: .04em; text-shadow: 2.5px 2px 0 var(--misreg); }
+html[data-skin='vinyl'] .vh-text p { margin-top: 8px; font-family: var(--font); font-style: italic; font-size: 13.5px; letter-spacing: .02em; text-transform: none; color: var(--t2); border-top: 3px double rgba(var(--fg), .55); padding-top: 5px; display: inline-block; }
+html[data-skin='vinyl'] .vh-actions { padding-bottom: 6px; }
+
+/* ---- кнопки ---- */
+html[data-skin='vinyl'] .ib { border-radius: calc(var(--r) * 1); transition: background .12s, color .12s; }
+html[data-skin='vinyl'] .ib:hover { background: rgba(var(--fg), .08); color: var(--accent); box-shadow: inset 0 0 0 1.5px currentColor; }
+html[data-skin='vinyl'] .ib:active { transform: translateY(1px); background: var(--field); }
+html[data-skin='vinyl'] .ib.tgl.on { color: var(--accent); }
+html[data-skin='vinyl'] .ib.tgl.on::after { width: 14px; height: 3px; margin-left: -7px; bottom: 3px; border-radius: 0; background: var(--tape); }
+html[data-skin='vinyl'] .btn { height: 34px; border-radius: calc(var(--r) * 1); background: transparent; box-shadow: none; border: var(--rule); font-family: var(--display); font-size: 13px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; transition: background .12s, color .12s; }
+html[data-skin='vinyl'] .btn:hover { background: rgb(var(--fg)); color: var(--base); }
+html[data-skin='vinyl'] .btn:active { transform: translate(1px, 1px); }
+html[data-skin='vinyl'] .btn.primary { background: var(--accent); border-color: rgb(var(--fg)); color: var(--on-accent); box-shadow: 2px 2px 0 rgb(var(--fg)); }
+html[data-skin='vinyl'] .btn.primary:hover { background: var(--petrol); border-color: rgb(var(--fg)); color: #f3ead2; filter: none; }
+html[data-skin='vinyl'] .btn.primary:active { box-shadow: 0 0 0 rgb(var(--fg)); }
+html[data-skin='vinyl'] .btn.danger { color: var(--danger); border-color: var(--danger); }
+html[data-skin='vinyl'] .btn.danger:hover { background: var(--danger); color: var(--base); }
+/* play: центральная наклейка — плоский круг внутри чёрного диска */
+html[data-skin='vinyl'] .play { border-radius: var(--r-round); background: var(--accent); color: var(--on-accent); transition: transform .12s, background .12s;
+  box-shadow: 0 0 0 3px var(--vinyl), 0 0 0 4px var(--vinyl-groove), inset 0 0 0 2px var(--tape); }
+html[data-skin='vinyl'] .play:hover { transform: none; background: var(--petrol); color: #f3ead2; box-shadow: 0 0 0 3px var(--vinyl), 0 0 0 4px var(--vinyl-groove), inset 0 0 0 2px var(--tape); }
+html[data-skin='vinyl'] .play:active { transform: scale(.94); }
+
+/* ---- трек-лист: каталожные номера ---- */
+html[data-skin='vinyl'] .list-head { height: 32px; border-bottom: 3px double rgb(var(--fg)); font-family: var(--display); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--petrol); }
+html[data-skin='vinyl'] .list-head .sortable:hover, html[data-skin='vinyl'] .list-head .sortable.on { color: var(--accent); }
+html[data-skin='vinyl'] .row { border-radius: 0; border-bottom: 1px dashed var(--line); transition: color .1s; }
+html[data-skin='vinyl'] .row:hover { background: rgba(var(--fg), .05); }
+html[data-skin='vinyl'] .row.sel { background: rgba(var(--tape-rgb, 210,154,28), .22); background: color-mix(in srgb, var(--tape) 26%, transparent); box-shadow: inset 4px 0 0 var(--accent); }
+html[data-skin='vinyl'] .row.sel:hover { background: color-mix(in srgb, var(--tape) 32%, transparent); }
+html[data-skin='vinyl'] .row .c-num { font-family: var(--display); font-size: 17px; font-weight: 400; color: var(--petrol); letter-spacing: .06em; }
+html[data-skin='vinyl'] .row:hover .c-num, html[data-skin='vinyl'] .row.cur .c-num { color: var(--accent); }
+html[data-skin='vinyl'] .row .rp { border-radius: 0; }
+html[data-skin='vinyl'] .row .rp:hover { background: var(--accent); color: var(--on-accent); }
+html[data-skin='vinyl'] .row:hover .t { color: var(--accent); }
+html[data-skin='vinyl'] .row.cur .t { color: var(--accent); font-weight: 800; font-style: italic; }
+html[data-skin='vinyl'] .row .t { font-weight: 700; font-size: 15px; }
+html[data-skin='vinyl'] .row .a, html[data-skin='vinyl'] .row .c-album { font-style: italic; }
+html[data-skin='vinyl'] .row .c-dur { font-family: var(--display); letter-spacing: .06em; }
+html[data-skin='vinyl'] .eqi i { border-radius: 0; width: 4px; background: var(--accent); }
+html[data-skin='vinyl'] .cv { border-radius: 0; box-shadow: none; background-color: rgba(var(--fg), .1); border: 1px solid rgba(var(--fg), .7); }
+html[data-skin='vinyl'] .row .c-like.on, html[data-skin='vinyl'] .ib.like.on { color: var(--accent); }
+
+/* ---- альбомы: конверт со сдвинутой жёсткой тенью ---- */
+html[data-skin='vinyl'] .grid { gap: 16px; }
+html[data-skin='vinyl'] .card { padding: 0 0 8px; border-radius: 0; }
+html[data-skin='vinyl'] .card:hover { background: none; }
+html[data-skin='vinyl'] .card:active { transform: translateY(1px); }
+html[data-skin='vinyl'] .card-art { border-radius: 0; box-shadow: 4px 4px 0 rgba(var(--fg), .85); border: var(--rule); background-color: rgba(var(--fg), .1); }
+html[data-skin='vinyl'] .card:hover .card-art { transform: none; box-shadow: 5px 5px 0 var(--accent); }
+html[data-skin='vinyl'] .card.round .card-art { border-radius: 50%; box-shadow: 0 0 0 4px var(--vinyl), 0 0 0 5px var(--vinyl-groove); border: 0; }
+html[data-skin='vinyl'] .card.round:hover .card-art { box-shadow: 0 0 0 4px var(--vinyl), 0 0 0 5.5px var(--accent); }
+html[data-skin='vinyl'] .card b { margin-top: 12px; font-family: var(--display); font-weight: var(--cond-w); font-size: 16px; letter-spacing: .05em; text-transform: uppercase; }
+html[data-skin='vinyl'] .card:hover b { color: var(--accent); }
+html[data-skin='vinyl'] .card span { font-family: var(--font); font-style: italic; font-size: 12.5px; }
+
+/* ---- пустой экран и сканирование ---- */
+html[data-skin='vinyl'] .empty { align-items: flex-start; text-align: left; justify-content: flex-end; padding: 20px 28px 56px 14px; }
+html[data-skin='vinyl'] .empty-art { border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 10px var(--vinyl), 0 0 0 11px var(--vinyl-groove); border: 0; color: var(--on-accent); }
+html[data-skin='vinyl'] .empty h2 { font-family: var(--display); font-size: clamp(30px, 4.2vw, 52px); font-weight: 400; line-height: 1; letter-spacing: .04em; text-transform: uppercase; text-shadow: 2.5px 2px 0 var(--misreg); }
+html[data-skin='vinyl'] .scan-bar { border-radius: 0; background: transparent; border: var(--rule); }
+html[data-skin='vinyl'] .scan-fill { background: var(--accent); opacity: .6; }
+
+/* ---- слайдеры: линия с засечками ---- */
+html[data-skin='vinyl'] .slider { border-radius: 0; }
+html[data-skin='vinyl'] .sl-track { height: 2px; margin-top: -1px; border-radius: 0; background: rgba(var(--fg), .55); }
+html[data-skin='vinyl'] .slider:hover .sl-track, html[data-skin='vinyl'] .slider.drag .sl-track { height: 3px; margin-top: -1.5px; }
+html[data-skin='vinyl'] .sl-fill { border-radius: 0; background: var(--accent); }
+html[data-skin='vinyl'] .slider:hover .sl-fill, html[data-skin='vinyl'] .slider.drag .sl-fill { background: var(--accent); }
+html[data-skin='vinyl'] .d-seek .slider::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: 4px; pointer-events: none; opacity: .55;
+  background: repeating-linear-gradient(to right, rgb(var(--fg)) 0 1px, transparent 1px 10%); }
+html[data-skin='vinyl'] .d-seek .slider::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: 4px; pointer-events: none; opacity: .45;
+  background: repeating-linear-gradient(to right, rgb(var(--fg)) 0 1px, transparent 1px 2%); }
+html[data-skin='vinyl'] .sl-thumb { width: 6px; height: 16px; margin: -8px 0 0 -3px; border-radius: 0; background: rgb(var(--fg)); box-shadow: 1.5px 0 0 var(--misreg); transition: transform .1s; }
+html[data-skin='vinyl'] .slider.drag .sl-thumb { background: var(--accent); transform: scale(1, 1.15); }
+html[data-skin='vinyl'] .sl-tip { border-radius: 0; font-family: var(--display); letter-spacing: .06em; }
+html[data-skin='vinyl'] .time { font-family: var(--display); font-size: 12.5px; letter-spacing: .08em; }
+
+/* ---- плеер-бар: конверт с краем пластинки ---- */
+html[data-skin='vinyl'] .d-left { position: relative; z-index: 0; gap: 22px; }
+html[data-skin='vinyl'] .d-left::before { content: ""; position: absolute; z-index: -1; left: 18px; top: 50%; width: 60px; height: 60px; margin-top: -30px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, var(--tape) 0 0, transparent 0), repeating-radial-gradient(circle, var(--vinyl) 0 1.5px, var(--vinyl-groove) 1.5px 3px);
+  box-shadow: 0 0 0 1px rgba(var(--fg), .5); }
+html[data-skin='vinyl'] body.playing .d-left::before { animation: vinylspin 5s linear infinite; }
+html[data-skin='vinyl'] .d-cover { border-radius: calc(var(--r) * 0.5); box-shadow: 2px 2px 0 rgba(var(--fg), .85); border: var(--rule); transition: background-image .4s; overflow: hidden; }
+html[data-skin='vinyl'] .d-cover:hover, html[data-skin='vinyl'] .d-cover:active { transform: none; }
+html[data-skin='vinyl'] .d-title { font-family: var(--display); font-weight: var(--cond-w); font-size: 15px; letter-spacing: .05em; text-transform: uppercase; }
+html[data-skin='vinyl'] .d-artist { font-family: var(--font); font-style: italic; font-size: 13px; }
+
+/* ---- Сейчас играет: пластинка выглядывает из конверта ---- */
+html[data-skin='vinyl'] .np { border-radius: 0; }
+html[data-skin='vinyl'] .np-cover { position: relative; left: -14%; z-index: 0; }
+html[data-skin='vinyl'] .np-art { border-radius: calc(var(--r) * 0.5); box-shadow: 6px 6px 0 rgba(var(--fg), .85); border: 2px solid rgb(var(--fg)); background-color: rgba(var(--fg), .1); transition: none; }
+html[data-skin='vinyl'] .np-cover::after { content: ""; position: absolute; z-index: -1; top: 4%; right: -40%; width: 92%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 1.5px rgba(var(--fg), .8);
+  background:
+    radial-gradient(circle, var(--base) 0 2.2%, transparent 2.6%),
+    radial-gradient(circle, var(--accent) 0 12.5%, var(--tape) 12.5% 13.6%, var(--accent) 13.6% 21%, transparent 21.6%),
+    repeating-radial-gradient(circle, var(--vinyl) 0 1.3px, var(--vinyl-groove) 1.3px 2.6px); }
+html[data-skin='vinyl'] body.playing .np-cover::after { animation: vinylspin 6s linear infinite; }
+@keyframes vinylspin { to { transform: rotate(360deg); } }
+html[data-skin='vinyl'] body.viz-radial .np-cover { left: 0; }
+html[data-skin='vinyl'] body.viz-radial .np-cover::after { display: none; }
+html[data-skin='vinyl'] body.viz-radial .np-art { border-radius: 50%; border: 0; box-shadow: 0 0 0 5px var(--vinyl), 0 0 0 6.5px rgba(var(--fg), .6); }
+html[data-skin='vinyl'] .np-title { font-family: var(--display); font-weight: var(--cond-w); font-size: clamp(30px, 3.8vw, 58px); line-height: 1; letter-spacing: .035em; text-transform: uppercase; text-align: left; align-self: stretch; margin-top: 30px; text-shadow: 2.5px 2px 0 var(--misreg); }
+html[data-skin='vinyl'] .np-artist { font-family: var(--font); font-style: italic; font-size: 17px; letter-spacing: .01em; align-self: stretch; text-align: left; color: var(--accent); border-top: 3px double rgba(var(--fg), .55); padding-top: 6px; margin-top: 10px; }
+html[data-skin='vinyl'] body.viz-radial .np-title { margin-top: 104px; }
+html[data-skin='vinyl'] .np-queue h3 { font-family: var(--display); font-weight: var(--cond-w); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--petrol); border-bottom: 3px double rgb(var(--fg)); padding-bottom: 8px; margin-bottom: 4px; }
+html[data-skin='vinyl'] .q-item { border-radius: 0; border-bottom: 1px dashed var(--line); }
+html[data-skin='vinyl'] .q-item:hover { background: rgba(var(--fg), .05); }
+html[data-skin='vinyl'] .q-item:hover .t { color: var(--accent); }
+html[data-skin='vinyl'] .q-item .d { font-family: var(--display); letter-spacing: .06em; }
+
+/* ---- настройки ---- */
+html[data-skin='vinyl'] .dr-head h2 { font-family: var(--display); font-weight: var(--cond-w); font-size: 28px; letter-spacing: .06em; text-transform: uppercase; text-shadow: 2px 1.5px 0 var(--misreg); }
+html[data-skin='vinyl'] .tabs { gap: 0; padding: 4px 14px 12px; }
+html[data-skin='vinyl'] .tab { height: 30px; border-radius: 0; background: transparent; border: var(--rule); margin: 0 -1.5px -1.5px 0; font-family: var(--display); font-size: 13px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--t2); }
+html[data-skin='vinyl'] .tab:hover { background: rgba(var(--fg), .07); color: var(--accent); }
+html[data-skin='vinyl'] .tab.on, html[data-skin='vinyl'] .tab.on:hover { background: rgb(var(--fg)); color: var(--base); }
+html[data-skin='vinyl'] .sec + .sec { border-top: 3px double rgba(var(--fg), .6); }
+html[data-skin='vinyl'] .sec > h3 { font-family: var(--display); font-size: 14px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+html[data-skin='vinyl'] .fld-v output { font-family: var(--display); letter-spacing: .06em; }
+html[data-skin='vinyl'] input[type=range] { height: 22px; }
+html[data-skin='vinyl'] input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 0; background: linear-gradient(to right, var(--accent) var(--p), rgba(var(--fg), .35) var(--p)); }
+html[data-skin='vinyl'] input[type=range]::-webkit-slider-thumb { width: 8px; height: 18px; margin-top: -7.5px; border-radius: 0; background: rgb(var(--fg)); box-shadow: 1.5px 0 0 var(--misreg); }
+html[data-skin='vinyl'] input[type=range]:hover::-webkit-slider-thumb { background: var(--accent); transform: none; }
+html[data-skin='vinyl'] input[type=range]:active::-webkit-slider-thumb { transform: none; background: var(--accent); }
+html[data-skin='vinyl'] .eq-band input::-webkit-slider-runnable-track { background: linear-gradient(to top, var(--accent) var(--p), rgba(var(--fg), .35) var(--p)); }
+html[data-skin='vinyl'] .eq-band input::-webkit-slider-thumb { margin-top: 0; margin-left: -3px; width: 18px; height: 8px; box-shadow: 0 1.5px 0 var(--misreg); }
+/* переключатель: выкл — пустая рамка, вкл — залитая горчицей с галочкой-ползунком */
+html[data-skin='vinyl'] .sw { width: 46px; height: 24px; border-radius: calc(var(--r) * 1); background: transparent; border: var(--rule); transition: background .12s, border-color .12s; }
+html[data-skin='vinyl'] .sw::after { top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 0; background: rgba(var(--fg), .5); box-shadow: none; transition: transform .15s; }
+html[data-skin='vinyl'] .sw:active::after { width: 14px; }
+html[data-skin='vinyl'] .sw[aria-checked=true] { background: var(--tape); border-color: rgb(var(--fg)); box-shadow: 2px 2px 0 rgb(var(--fg)); }
+html[data-skin='vinyl'] .sw[aria-checked=true]::after { background: rgb(var(--fg)); transform: translateX(22px); }
+html[data-skin='vinyl'] .sw[aria-checked=true]:active::after { transform: translateX(22px); }
+html[data-skin='vinyl'] .seg { gap: 0; padding: 0; border-radius: calc(var(--r) * 1); background: transparent; border: var(--rule); }
+html[data-skin='vinyl'] .seg button { height: 30px; border-radius: 0; font-family: var(--display); font-size: 13px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; border-right: 1px solid rgba(var(--fg), .45); }
+html[data-skin='vinyl'] .seg button:last-child { border-right: 0; }
+html[data-skin='vinyl'] .seg button:hover { color: var(--accent); }
+html[data-skin='vinyl'] .seg button:active { transform: none; }
+html[data-skin='vinyl'] .seg button.on, html[data-skin='vinyl'] .seg button.on:hover { background: rgb(var(--fg)); color: var(--base); box-shadow: none; }
+html[data-skin='vinyl'] .seg.five { gap: 0; }
+html[data-skin='vinyl'] .chip { border-radius: calc(var(--r) * 1); background: transparent; border: var(--rule); font-family: var(--display); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+html[data-skin='vinyl'] .chip:hover { background: rgba(var(--fg), .07); color: var(--accent); }
+html[data-skin='vinyl'] .chip:active { transform: none; }
+html[data-skin='vinyl'] .chip.on, html[data-skin='vinyl'] .chip.on:hover { background: var(--accent); border-color: rgb(var(--fg)); color: var(--on-accent); box-shadow: 2px 2px 0 rgb(var(--fg)); }
+html[data-skin='vinyl'] .preset { border-radius: 0; }
+html[data-skin='vinyl'] .preset i { border-radius: 0; box-shadow: inset 0 0 0 1.5px rgb(var(--fg)); }
+html[data-skin='vinyl'] .preset i::after { border-radius: 0; box-shadow: none; }
+html[data-skin='vinyl'] .preset:hover i, html[data-skin='vinyl'] .preset:active i { transform: none; }
+html[data-skin='vinyl'] .preset.on i { box-shadow: inset 0 0 0 1.5px rgb(var(--fg)), 0 0 0 2px var(--surface-2), 0 0 0 4px var(--accent); }
+html[data-skin='vinyl'] .preset.on { color: var(--accent); }
+html[data-skin='vinyl'] .preset .del { border-radius: 0; }
+html[data-skin='vinyl'] .swatch { border-radius: 0; box-shadow: inset 0 0 0 1.5px rgb(var(--fg)); }
+html[data-skin='vinyl'] .swatch:hover { transform: none; }
+html[data-skin='vinyl'] .screen { border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--fg)); }
+html[data-skin='vinyl'] .screen::after { border-radius: 0; }
+html[data-skin='vinyl'] .screen button { border-radius: 0; background: rgba(var(--fg), .15); box-shadow: inset 0 0 0 1px rgba(var(--fg), .5); }
+html[data-skin='vinyl'] .screen button:hover { background: rgba(var(--fg), .3); transform: none; }
+html[data-skin='vinyl'] .screen button.on { background: var(--accent); box-shadow: none; }
+html[data-skin='vinyl'] .keycap { border-radius: calc(var(--r) * 1); background: transparent; box-shadow: 2px 2px 0 rgba(var(--fg), .7); border: var(--rule); font-family: var(--display); letter-spacing: .06em; }
+html[data-skin='vinyl'] .keycap:hover { background: rgb(var(--fg)); color: var(--base); }
+html[data-skin='vinyl'] .keycap.rec { background: var(--accent); color: var(--on-accent); border-color: rgb(var(--fg)); box-shadow: none; }
+html[data-skin='vinyl'] .keys kbd { border-radius: calc(var(--r) * 1); font-family: var(--display); background: transparent; border: 1px solid rgb(var(--fg)); }
+html[data-skin='vinyl'] .eq-band.pre { border-right: var(--hair); }
+html[data-skin='vinyl'] .skin-card, html[data-skin='vinyl'] .skin-card * { border-radius: calc(var(--r) * 1); }
+html[data-skin='vinyl'] .skin-card.on { outline: none; }
+html[data-skin='vinyl'] .skin-card.on .sk-win { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- меню, модалка, тосты ---- */
+html[data-skin='vinyl'] .menu { padding: 5px; }
+html[data-skin='vinyl'] .mi { border-radius: 0; height: 36px; padding: 0 12px; font-weight: 700; }
+html[data-skin='vinyl'] .mi:hover, html[data-skin='vinyl'] .mi:focus-visible { background: rgb(var(--fg)); color: var(--base); }
+html[data-skin='vinyl'] .mi:hover .ic, html[data-skin='vinyl'] .mi:focus-visible .ic { color: var(--tape); }
+html[data-skin='vinyl'] .mi.danger:hover { background: var(--danger); color: var(--base); }
+html[data-skin='vinyl'] .mi.danger:hover .ic { color: var(--base); }
+html[data-skin='vinyl'] .mi-sep { margin: 4px 0; height: 3px; background: none; border-top: 1px solid rgb(var(--fg)); border-bottom: 1px solid rgb(var(--fg)); }
+html[data-skin='vinyl'] .mi-label { font-family: var(--display); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--petrol); padding: 8px 12px 4px; }
+html[data-skin='vinyl'] .modal { border-radius: calc(var(--r) * 1); animation: none; padding: 28px; box-shadow: var(--dbl2), 6px 6px 0 rgba(0,0,0,.45); }
+html[data-skin='vinyl'] .modal h3 { font-family: var(--display); font-size: 28px; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; line-height: 1; margin-bottom: 12px; text-shadow: 2px 1.5px 0 var(--misreg); }
+html[data-skin='vinyl'] .modal input { border-radius: 0; background: transparent; box-shadow: none; border: var(--rule); }
+html[data-skin='vinyl'] .modal input:focus { box-shadow: none; border-color: var(--accent); }
+html[data-skin='vinyl'] .toast { border-radius: calc(var(--r) * 1); box-shadow: 3px 3px 0 var(--accent); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1.5px solid var(--tip-fg); animation: none; font-family: var(--font); font-weight: 700; }
+html[data-skin='vinyl'] .toast button { color: var(--tape); border-radius: 0; font-family: var(--display); letter-spacing: .1em; text-transform: uppercase; }
+html[data-skin='vinyl'] .toast button:hover { background: rgba(var(--fg), .15); }
+html[data-skin='vinyl'] .drop { background: var(--base); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-skin='vinyl'] .drop-card { border-radius: calc(var(--r) * 1); border: 3px double rgb(var(--fg)); }
+html[data-skin='vinyl'] .drop-card b { font-family: var(--display); font-weight: var(--cond-w); letter-spacing: .06em; text-transform: uppercase; font-size: 30px; }
+
+/* ---- мини-режим ---- */
+html[data-skin='vinyl'] #mini { background-color: var(--base); background-image: var(--grain); background-blend-mode: multiply; border: var(--rule); box-shadow: inset 0 0 0 3px var(--base), inset 0 0 0 4.5px rgba(var(--fg), .6); }
+
+html[data-skin='vinyl'] .m-bg, html[data-skin='vinyl'] #mini::after { display: none; }
+html[data-skin='vinyl'] #vizMini { opacity: .45; }
+html[data-skin='vinyl'] .m-cover { border-radius: calc(var(--r) * 0.5); box-shadow: 2px 2px 0 rgba(var(--fg), .85); border: var(--rule); }
+html[data-skin='vinyl'] .m-title { font-family: var(--display); font-weight: var(--cond-w); letter-spacing: .05em; text-transform: uppercase; font-size: 16px; }
+html[data-skin='vinyl'] .m-artist { font-family: var(--font); font-style: italic; font-size: 13px; }
+html[data-skin='vinyl'] .m-prog { height: 3px; background: rgba(var(--fg), .25); }
+
+/* ---- узкое окно ---- */
+@media (max-width: 1080px) {
+  html[data-skin='vinyl'] .view-head { gap: 10px; }
+  html[data-skin='vinyl'] .np-cover { left: -10%; }
+}
+@media (max-width: 940px) {
+  html[data-skin='vinyl'] .vh-text h1 { font-size: clamp(30px, 4.6vw, 42px); }
+  html[data-skin='vinyl'] .row .c-num { font-size: 15px; }
+}
+
+html[data-skin='vinyl'] .viz-main { opacity: .4; }
+
+/* навигация снизу и плеер сбоку */
+html[data-skin='vinyl'][data-float='false'][data-nav='bottom'] .sidebar { border-top: var(--rule); }
+html[data-skin='vinyl'][data-float='false'][data-dock='left'] .dock { border-right: var(--rule); }
+html[data-skin='vinyl'][data-float='false'][data-dock='right'] .dock { border-left: var(--rule); }

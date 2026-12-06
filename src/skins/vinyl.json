@@ -1,0 +1,61 @@
+{
+  "id": "vinyl",
+  "name": "Винил",
+  "hint": "Джазовый конверт 50–60-х: бумага, двухкрасочная печать, пластинка из-под обложки",
+  "glass": false,
+  "ownColors": true,
+  "coverAccent": false,
+  "radius": 2,
+  "fonts": {
+    "ui": "\"Lora\", \"Iowan Old Style\", Georgia, serif",
+    "display": "\"Oswald\", \"Arial Narrow\", Arial, sans-serif"
+  },
+  "preview": {
+    "borderRadius": "2px",
+    "boxShadow": "inset 0 0 0 1.5px #2a2118, inset 0 0 0 4px #e9dfc6, inset 0 -10px 0 -2px #b2432b"
+  },
+  "palette": {
+    "light": {
+      "bg": "#e8dcbf",
+      "blobs": [
+        "#e8dcbf",
+        "#e8dcbf",
+        "#e8dcbf"
+      ],
+      "accent": "#b04128",
+      "accent2": "#d29a1c",
+      "onAccent": "#f6ecd2",
+      "fg": "38,29,21",
+      "surface": "#eee3c8",
+      "surface2": "#f1e8cf",
+      "field": "rgba(38,29,21,.07)",
+      "line": "rgba(38,29,21,.32)",
+      "knob": "#2a2118",
+      "tipBg": "#2a2118",
+      "tipFg": "#efe5ca",
+      "danger": "#9c2a18",
+      "shadow": "none"
+    },
+    "dark": {
+      "bg": "#16130f",
+      "blobs": [
+        "#16130f",
+        "#16130f",
+        "#16130f"
+      ],
+      "accent": "#c4573a",
+      "accent2": "#d0a13a",
+      "onAccent": "#16130f",
+      "fg": "230,217,186",
+      "surface": "#2a241b",
+      "surface2": "#2f281e",
+      "field": "rgba(230,217,186,.08)",
+      "line": "rgba(230,217,186,.28)",
+      "knob": "#e6d9ba",
+      "tipBg": "#e6d9ba",
+      "tipFg": "#16130f",
+      "danger": "#e0705a",
+      "shadow": "none"
+    }
+  }
+}

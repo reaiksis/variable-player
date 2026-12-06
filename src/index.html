@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' app:; img-src 'self' app: data: blob:; media-src 'self' app: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Variable</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="skins/liquid.css">
+<link rel="stylesheet" href="skins/deck.css">
+<link rel="stylesheet" href="skins/console.css">
+<link rel="stylesheet" href="skins/vinyl.css">
+<link rel="stylesheet" href="skins/classic.css">
+<link rel="stylesheet" href="skins/material.css">
+<link rel="stylesheet" href="skins/aero.css">
+<link rel="stylesheet" href="skins/win95.css">
+<link rel="stylesheet" href="skins/terminal.css">
+</head>
+<body class="dark booting">
+
+<!-- Фон: градиент, обложка, картинка или видео -->
+<div id="bg" aria-hidden="true">
+  <div class="lay-mesh"><i></i><i></i><i></i></div>
+  <div class="lay-cover" id="bgCoverA"></div>
+  <div class="lay-cover" id="bgCoverB"></div>
+  <img id="bgImage" alt="">
+  <video id="bgVideo" muted loop playsinline></video>
+  <div class="bg-dim"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<div id="app">
+  <header class="titlebar">
+    <div class="brand"><span class="brand-name">Variable</span></div>
+    <div class="tb-drag"></div>
+    <div class="win-btns">
+      <button class="wb" data-win="mini" aria-label="Мини-режим" title="Мини-режим"><i data-i="mini" data-s="16"></i></button>
+      <button class="wb" data-win="min" aria-label="Свернуть" title="Свернуть"><i data-i="minus" data-s="16"></i></button>
+      <button class="wb" data-win="max" id="btnMax" aria-label="Развернуть" title="Развернуть"><i data-i="square" data-s="14"></i></button>
+      <button class="wb wb-close" data-win="close" aria-label="Закрыть" title="Закрыть"><i data-i="x" data-s="16"></i></button>
+    </div>
+  </header>
+
+  <aside class="sidebar glass" id="sidebar">
+    <nav class="nav" aria-label="Библиотека">
+      <span class="nav-blob" aria-hidden="true"></span>
+      <button class="nav-item" data-view="all"><i data-i="music"></i><span>Все треки</span><em id="cntAll"></em></button>
+      <button class="nav-item" data-view="fav"><i data-i="heart"></i><span>Избранное</span><em id="cntFav"></em></button>
+      <button class="nav-item" data-view="albums"><i data-i="disc"></i><span>Альбомы</span></button>
+      <button class="nav-item" data-view="artists"><i data-i="user"></i><span>Исполнители</span></button>
+      <button class="nav-item nav-pl" id="btnPlMenu" aria-haspopup="menu"><i data-i="playlist"></i><span>Плейлисты</span></button>
+    </nav>
+    <div class="side-head"><span>Плейлисты</span><button class="ib sm" id="btnNewPl" aria-label="Новый плейлист" title="Новый плейлист"><i data-i="plus" data-s="16"></i></button></div>
+    <div class="pl-list" id="plList"></div>
+    <button class="nav-item side-settings" id="btnSettings"><i data-i="gear"></i><span>Настройки</span></button>
+  </aside>
+
+  <main class="content" id="content">
+    <div class="view-head">
+      <button class="ib" id="btnBack" aria-label="Назад" title="Назад" hidden><i data-i="chevLeft"></i></button>
+      <div class="vh-text">
+        <h1 id="viewTitle">Все треки</h1>
+        <p id="viewSub"></p>
+      </div>
+      <div class="vh-actions">
+        <label class="search glass-soft" id="searchBox">
+          <i data-i="search" data-s="17"></i>
+          <input id="search" type="search" placeholder="Поиск" autocomplete="off" spellcheck="false" aria-label="Поиск по музыке">
+        </label>
+        <button class="btn" id="btnPlayAll"><i data-i="play" data-s="16"></i><span>Слушать</span></button>
+        <button class="ib" id="btnShuffleAll" aria-label="Перемешать и слушать" title="Перемешать и слушать"><i data-i="shuffle" data-s="18"></i></button>
+        <button class="ib" id="btnAdd" aria-label="Добавить музыку" title="Добавить музыку"><i data-i="plus"></i></button>
+      </div>
+    </div>
+    <div class="scan-bar" id="scanBar" hidden><div class="scan-fill" id="scanFill"></div><span id="scanText"></span></div>
+
+    <div class="list-head" id="listHead">
+      <span class="c-num">#</span>
+      <button class="c-title sortable" data-sort="title">Название</button>
+      <button class="c-album sortable" data-sort="album">Альбом</button>
+      <span class="c-like"></span>
+      <button class="c-dur sortable" data-sort="duration" aria-label="Длительность"><i data-i="clock" data-s="15"></i></button>
+      <span class="c-more"></span>
+    </div>
+    <div class="scroller" id="scroller" tabindex="-1">
+      <div class="spacer" id="spacer"><div class="rows" id="rows"></div></div>
+      <div class="grid" id="grid" hidden></div>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+    <canvas class="viz-main" id="vizMain" aria-hidden="true"></canvas>
+  </main>
+
+  <!-- Сейчас играет -->
+  <section class="np" id="np" aria-label="Сейчас играет" hidden>
+    <canvas id="vizNP" aria-hidden="true"></canvas>
+    <button class="ib np-close" id="npClose" aria-label="Свернуть" title="Свернуть (Esc)"><i data-i="chevDown"></i></button>
+    <button class="ib np-full-btn" id="npFull" aria-label="На всё окно" title="На всё окно (F)"><i data-i="expand"></i></button>
+    <div class="np-bg" id="npBg" aria-hidden="true"></div>
+    <div class="np-stage" id="npStage">
+      <div class="np-cover" id="npCover"><div class="np-art" id="npArt"></div></div>
+      <h2 class="np-title" id="npTitle"></h2>
+      <p class="np-artist" id="npArtist"></p>
+      <div class="np-ctl" id="npCtl"></div>
+    </div>
+    <aside class="np-queue">
+      <h3>Далее</h3>
+      <div class="q-list" id="npQueue"></div>
+    </aside>
+  </section>
+
+  <footer class="dock glass" id="dock">
+    <div class="d-left">
+      <button class="d-cover" id="dCover" aria-label="Открыть «Сейчас играет»" title="Сейчас играет"></button>
+      <div class="d-meta">
+        <div class="d-title" id="dTitle">Ничего не играет</div>
+        <div class="d-artist" id="dArtist">Выбери трек или перетащи музыку в окно</div>
+      </div>
+      <button class="ib like" id="dLike" aria-label="В избранное" title="В избранное (L)"><i data-i="heart" data-s="18"></i></button>
+    </div>
+    <div class="d-center">
+      <div class="d-ctl">
+        <button class="ib tgl" id="btnShuffle" aria-label="Перемешивание" title="Перемешивание"><i data-i="shuffle" data-s="18"></i></button>
+        <button class="ib lg" id="btnPrev" aria-label="Предыдущий трек" title="Предыдущий"><i data-i="prev" data-s="22"></i></button>
+        <button class="play" id="btnPlay" aria-label="Играть" title="Играть / пауза (пробел)"><i data-i="play" data-s="22"></i></button>
+        <button class="ib lg" id="btnNext" aria-label="Следующий трек" title="Следующий"><i data-i="next" data-s="22"></i></button>
+        <button class="ib tgl" id="btnRepeat" aria-label="Повтор" title="Повтор"><i data-i="repeat" data-s="18"></i></button>
+      </div>
+      <div class="d-seek">
+        <span class="time" id="tCur">0:00</span>
+        <div class="slider" id="seek" role="slider" tabindex="0" aria-label="Позиция трека"><div class="sl-track"><div class="sl-fill"></div></div><div class="sl-thumb"></div><div class="sl-tip"></div></div>
+        <span class="time" id="tDur">0:00</span>
+      </div>
+    </div>
+    <div class="d-right">
+      <button class="ib tgl" id="btnViz" aria-label="Визуализатор" title="Визуализатор"><i data-i="wave" data-s="18"></i></button>
+      <button class="ib" id="btnEq" aria-label="Эквалайзер" title="Эквалайзер"><i data-i="eq" data-s="18"></i></button>
+      <button class="ib" id="btnMiniDock" data-win="mini" aria-label="Мини-режим" title="Мини-режим"><i data-i="mini" data-s="18"></i></button>
+      <button class="ib tgl" id="btnQueue" aria-label="Сейчас играет и очередь" title="Очередь"><i data-i="queue" data-s="18"></i></button>
+      <button class="ib" id="btnMute" aria-label="Звук" title="Без звука (M)"><i data-i="volume" data-s="18"></i></button>
+      <div class="slider vol" id="vol" role="slider" tabindex="0" aria-label="Громкость"><div class="sl-track"><div class="sl-fill"></div></div><div class="sl-thumb"></div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- Мини-режим -->
+<div id="mini" hidden>
+  <div class="m-bg" id="mBg"></div>
+  <canvas id="vizMini" aria-hidden="true"></canvas>
+  <div class="m-cover" id="mCover"></div>
+  <div class="m-body">
+    <div class="m-title" id="mTitle">Variable</div>
+    <div class="m-artist" id="mArtist"></div>
+    <div class="m-ctl">
+      <button class="ib" data-cmd="prev" aria-label="Предыдущий"><i data-i="prev" data-s="18"></i></button>
+      <button class="play sm" data-cmd="playPause" id="mPlay" aria-label="Играть"><i data-i="play" data-s="17"></i></button>
+      <button class="ib" data-cmd="next" aria-label="Следующий"><i data-i="next" data-s="18"></i></button>
+      <button class="ib like" data-cmd="like" id="mLike" aria-label="В избранное"><i data-i="heart" data-s="16"></i></button>
+    </div>
+  </div>
+  <div class="m-top">
+    <button class="ib sm" data-win="mini" aria-label="Обычный режим" title="Развернуть"><i data-i="expand" data-s="14"></i></button>
+    <button class="ib sm" data-win="close" aria-label="Закрыть" title="Закрыть"><i data-i="x" data-s="14"></i></button>
+  </div>
+  <div class="m-prog"><i id="mProg"></i></div>
+</div>
+
+<aside class="drawer glass" id="drawer" aria-label="Настройки" hidden>
+  <div class="dr-head">
+    <h2>Настройки</h2>
+    <button class="ib" id="drClose" aria-label="Закрыть настройки"><i data-i="x"></i></button>
+  </div>
+  <div class="tabs" id="drTabs" role="tablist"></div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<div class="menu glass" id="menu" role="menu" hidden></div>
+<div class="modal-wrap" id="modal" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="drop" id="drop" hidden><div class="drop-card"><i data-i="music" data-s="40"></i><b>Отпусти, чтобы добавить</b><span>Файлы и папки с музыкой</span></div></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

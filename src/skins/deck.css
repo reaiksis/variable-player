@@ -1,0 +1,297 @@
+/* Hi-Fi дека — фирменный скин Variable.
+   Идея: плеер-бар — передняя панель деки 70-х. Шлифованный алюминий, шкала тюнера с янтарной подсветкой
+   и красной стрелкой-указателем, механические клавиши транспорта (проваливаются при нажатии),
+   время — янтарный сегментный дисплей, выбранный пункт — лампа-индикатор. Без backdrop-filter. */
+
+html[data-skin='deck'] {
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --amber: 255, 171, 64;
+  --brush: repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 1px, rgba(0,0,0,.06) 1px 2px);
+  --panel: linear-gradient(180deg, #2d2f33, #212326);
+  --key: linear-gradient(180deg, #43464b, #2c2e32);
+  --key-hov: linear-gradient(180deg, #4d5056, #34363b);
+  --key-edge: rgba(0,0,0,.55);
+  --key-hi: rgba(255,255,255,.2);
+  --key-shadow: 0 2px 0 rgba(0,0,0,.6), 0 4px 5px -1px rgba(0,0,0,.5);
+  --key-down: 0 0 0 rgba(0,0,0,.6), inset 0 2px 4px rgba(0,0,0,.5);
+  --well: inset 0 1px 3px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.07);
+  --lamp: 0 0 7px 1px rgba(var(--amber), .85), 0 0 14px rgba(var(--amber), .45);
+  --lcd: #120b04;
+  --lcd-fg: #ffb340;
+
+}
+html[data-skin='deck'][data-theme='light'] {
+  --amber: 255, 140, 40;
+  --brush: repeating-linear-gradient(180deg, rgba(255,255,255,.4) 0 1px, rgba(0,0,0,.035) 1px 2px);
+  --panel: linear-gradient(180deg, #e2e4e7, #cbced2);
+  --key: linear-gradient(180deg, #f6f7f8, #c6c9ce);
+  --key-hov: linear-gradient(180deg, #ffffff, #d2d5d9);
+  --key-edge: rgba(40,44,50,.5);
+  --key-hi: rgba(255,255,255,.95);
+  --key-shadow: 0 2px 0 rgba(40,44,50,.5), 0 4px 5px -1px rgba(0,0,0,.28);
+  --key-down: 0 0 0 rgba(40,44,50,.5), inset 0 2px 4px rgba(0,0,0,.25);
+  --well: inset 0 1px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.7);
+  --lamp: 0 0 6px 1px rgba(255,90,30,.7), 0 0 12px rgba(255,90,30,.35);
+}
+
+/* ---- фон: тёмная «полка» / светлый металл, обложка не участвует ---- */
+html[data-skin='deck'] #bg { background: radial-gradient(ellipse at 50% 25%, #1d1d20 0, #111113 55%, #070708 100%); }
+html[data-skin='deck'][data-theme='light'] #bg { background: radial-gradient(ellipse at 50% 20%, #d3d5d9 0, #c6c9cd 60%, #a9acb1 100%); }
+html[data-skin='deck'] :is(.lay-cover, .lay-mesh, .bg-grain) { display: none !important; }
+html[data-skin='deck'] .bg-dim { background: none; }
+
+/* ---- материал панелей: шлифованный алюминий ---- */
+html[data-skin='deck'] .glass { background: var(--brush), var(--panel); border-radius: var(--r); }
+html[data-skin='deck'] :is(.drawer, .menu, .modal).glass, html[data-skin='deck'] .modal { background: var(--brush), var(--panel); }
+html[data-skin='deck'][data-translucent='false'] .glass { background: var(--brush), var(--panel) !important; }
+html[data-skin='deck'] .dock { border-radius: var(--r); box-shadow: var(--shadow), inset 0 -3px 0 rgba(0,0,0,.25); }
+
+/* ---- заголовки: капс с разрядкой ---- */
+html[data-skin='deck'] :is(h1, h2, h3) { text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+html[data-skin='deck'] .vh-text h1 { font-size: 21px; }
+html[data-skin='deck'] .vh-text p { letter-spacing: .04em; }
+html[data-skin='deck'] .brand-name { letter-spacing: .22em; text-transform: uppercase; font-weight: 800; font-size: 12px; }
+html[data-skin='deck'] .sec > h3 { font-size: 11.5px; letter-spacing: .16em; color: rgba(var(--amber), 1); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+html[data-skin='deck'][data-theme='light'] .sec > h3 { color: var(--accent); }
+html[data-skin='deck'] .empty h2 { font-size: 19px; }
+html[data-skin='deck'] .modal h3 { font-size: 15px; }
+html[data-skin='deck'] .np-title { letter-spacing: .06em; }
+html[data-skin='deck'] :is(.list-head, .side-head, .mi-label, .np-queue h3) { text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; }
+html[data-skin='deck'] .np-queue h3 { font-size: 12px; }
+
+/* ---- кнопки окна и общие ib ---- */
+html[data-skin='deck'] .wb { border-radius: calc(var(--r) * 0.6); }
+html[data-skin='deck'] .ib { border-radius: calc(var(--r) * 0.8); }
+html[data-skin='deck'] .ib:hover { background: rgba(var(--fg), .1); }
+html[data-skin='deck'] .ib:active { transform: translateY(1px); background: rgba(var(--fg), .16); }
+html[data-skin='deck'] .ib.tgl.on::after { width: 5px; height: 5px; margin-left: -2.5px; bottom: 2px; border-radius: var(--r-round); background: var(--accent); box-shadow: var(--lamp); }
+html[data-skin='deck'] .ib.like.on .ic { fill: currentColor; filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), .7)); }
+
+/* ---- кнопки .btn: клавиши ---- */
+html[data-skin='deck'] .btn { border-radius: calc(var(--r) * 0.8); background: var(--key); box-shadow: inset 0 1px 0 var(--key-hi), 0 0 0 1px var(--key-edge), 0 2px 0 var(--key-edge); text-transform: uppercase; letter-spacing: .1em; font-size: 11.5px; font-weight: 800; }
+html[data-skin='deck'] .btn:hover { background: var(--key-hov); }
+html[data-skin='deck'] .btn:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 0 0 1px var(--key-edge); }
+html[data-skin='deck'] .btn.primary { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, #fff), var(--accent)); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px rgba(0,0,0,.4), 0 2px 0 rgba(0,0,0,.45); }
+html[data-skin='deck'] .btn.primary:hover { filter: brightness(1.08); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, #fff), var(--accent)); }
+html[data-skin='deck'] .btn.danger { color: var(--danger); }
+html[data-skin='deck'] .btn:disabled { opacity: .45; }
+
+/* ---- поле поиска: утопленное окошко ---- */
+html[data-skin='deck'] .glass-soft { border-radius: calc(var(--r) * 0.8); background: var(--field); box-shadow: var(--well); }
+html[data-skin='deck'] .search:focus-within { background: var(--field); box-shadow: var(--well), 0 0 0 1px var(--accent), 0 0 8px rgba(var(--accent-rgb), .35); }
+html[data-skin='deck'] .scan-bar { border-radius: calc(var(--r) * 0.6); box-shadow: var(--well); background: var(--field); }
+
+/* ---- навигация: боковая панель стойки ---- */
+html[data-skin='deck'] .sidebar { overflow: hidden; }
+html[data-skin='deck'] .sidebar::before, html[data-skin='deck'] .sidebar::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 22px; pointer-events: none; z-index: 2;
+}
+/* винты по углам */
+html[data-skin='deck'] .sidebar::before {
+  top: 0;
+  background:
+    radial-gradient(circle at 9px 9px, #3a3c40 0 1.6px, transparent 1.8px),
+    radial-gradient(circle at 9px 9px, #d5d8dc 0, #8a8d92 4px, #4a4d52 5px, transparent 5.4px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #3a3c40 0 1.6px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #d5d8dc 0, #8a8d92 4px, #4a4d52 5px, transparent 5.4px);
+}
+html[data-skin='deck'] .sidebar::after {
+  bottom: 0;
+  background:
+    radial-gradient(circle at 9px calc(100% - 9px), #3a3c40 0 1.6px, transparent 1.8px),
+    radial-gradient(circle at 9px calc(100% - 9px), #d5d8dc 0, #8a8d92 4px, #4a4d52 5px, transparent 5.4px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #3a3c40 0 1.6px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #d5d8dc 0, #8a8d92 4px, #4a4d52 5px, transparent 5.4px);
+}
+html[data-skin='deck'][data-nav-axis='h'] .sidebar::before, html[data-skin='deck'][data-nav-axis='h'] .sidebar::after { display: none; }
+html[data-skin='deck'] .nav-item { border-radius: calc(var(--r) * 0.6); text-transform: uppercase; letter-spacing: .1em; font-size: 12px; font-weight: 700; }
+html[data-skin='deck'] .nav-item em { letter-spacing: .02em; font-family: var(--mono); }
+html[data-skin='deck'] .nav-item:hover { background: rgba(var(--fg), .08); }
+html[data-skin='deck'] .nav-item:active { transform: translateY(1px); }
+html[data-skin='deck'] .nav-item.active { background: linear-gradient(90deg, rgba(var(--amber), .2), rgba(var(--amber), .03) 80%); box-shadow: inset 0 0 0 1px rgba(var(--amber), .22); color: var(--t1); }
+html[data-skin='deck'] .nav-item.active::before { content: ""; position: absolute; left: 3px; top: 50%; width: 3px; height: 18px; margin-top: -9px; border-radius: calc(var(--r) * 0.2); background: var(--accent); box-shadow: var(--lamp); }
+html[data-skin='deck'][data-nav-axis='h'] .nav-item.active::before { left: 18%; right: 18%; top: auto; bottom: 2px; width: auto; height: 2px; margin: 0; }
+html[data-skin='deck'] .nav-item.active .ic { color: var(--accent); filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), .6)); }
+html[data-skin='deck'] .nav-item.drop-on { background: rgba(var(--accent-rgb), .25); }
+html[data-skin='deck'] .sidebar { padding-top: calc(var(--tb-h) - var(--gap) + 4px); }
+html[data-skin='deck'][data-nav-axis='h'] .sidebar { padding-top: 0; }
+html[data-skin='deck'][data-float='false'][data-nav='left'] .sidebar { box-shadow: 1px 0 0 var(--line), inset -1px 0 0 rgba(0,0,0,.4); }
+
+/* ---- список треков ---- */
+html[data-skin='deck'] .list-head { border-bottom: 1px solid var(--line); }
+html[data-skin='deck'] .row { border-radius: calc(var(--r) * 0.6); }
+html[data-skin='deck'] .row.sel { background: rgba(var(--fg), .1); }
+html[data-skin='deck'] .row.cur { background: linear-gradient(90deg, rgba(var(--amber), .16), rgba(var(--amber), .02) 70%); box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px rgba(var(--amber), .12); }
+html[data-skin='deck'] .row.cur.sel { background: linear-gradient(90deg, rgba(var(--amber), .24), rgba(var(--amber), .06) 70%); }
+html[data-skin='deck'] .row .c-num { font-family: var(--mono); }
+html[data-skin='deck'] .row .c-dur { font-family: var(--mono); font-size: 12.5px; }
+html[data-skin='deck'] .row .rp { border-radius: calc(var(--r) * 0.6); }
+html[data-skin='deck'] .eqi i { border-radius: 0; box-shadow: 0 0 5px rgba(var(--accent-rgb), .7); }
+html[data-skin='deck'] .cv { border-radius: calc(var(--r) * 0.6); box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 2px 5px -2px rgba(0,0,0,.5); }
+
+/* ---- сетка ---- */
+html[data-skin='deck'] .card { border-radius: calc(var(--r) * 0.8); }
+html[data-skin='deck'] .card:hover { background: rgba(var(--fg), .07); }
+html[data-skin='deck'] .card-art { border-radius: calc(var(--r) * 0.6); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 8px 16px -10px rgba(0,0,0,.7); }
+html[data-skin='deck'] .card.round .card-art { border-radius: 50%; }
+html[data-skin='deck'] .card b { letter-spacing: .03em; }
+html[data-skin='deck'] .empty-art { border-radius: calc(var(--r) * 1.2); background: var(--key); color: var(--accent); box-shadow: inset 0 1px 0 var(--key-hi), 0 0 0 1px var(--key-edge), 0 3px 0 var(--key-edge), 0 0 22px rgba(var(--accent-rgb), .25); }
+
+/* ---- слайдеры ---- */
+html[data-skin='deck'] .slider { border-radius: calc(var(--r) * 0.4); }
+/* шкала тюнера: док */
+html[data-skin='deck'] .dock .slider { height: 28px; }
+html[data-skin='deck'] .dock .sl-track, html[data-skin='deck'] .dock .slider:hover .sl-track, html[data-skin='deck'] .dock .slider.drag .sl-track {
+  height: 16px; margin-top: -8px; border-radius: calc(var(--r) * 0.4);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,214,150,.8) 0 1px, transparent 1px 50px) 0 100% / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgba(255,214,150,.55) 0 1px, transparent 1px 10px) 0 100% / 100% 42% no-repeat,
+    linear-gradient(180deg, #2c1a07 0, #5b360c 55%, #3b2209 100%);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.12), 0 0 14px rgba(var(--amber), .22);
+}
+html[data-skin='deck'] .dock .sl-fill, html[data-skin='deck'] .dock .slider:hover .sl-fill, html[data-skin='deck'] .dock .slider.drag .sl-fill {
+  border-radius: 0; background: linear-gradient(180deg, rgba(255,205,120,.62), rgba(255,140,40,.32)); box-shadow: 0 0 12px rgba(255,170,60,.55); }
+html[data-skin='deck'] .dock .sl-thumb, html[data-skin='deck'] .dock .slider:hover .sl-thumb, html[data-skin='deck'] .dock .slider.drag .sl-thumb {
+  width: 3px; height: 30px; margin: -15px 0 0 -1.5px; border-radius: 0; transform: none;
+  background: linear-gradient(180deg, #ff5a3c, #d8261a); box-shadow: 0 0 6px rgba(255,70,40,.9), 0 0 0 1px rgba(0,0,0,.4); }
+html[data-skin='deck'] .dock .slider.vol { height: 24px; }
+html[data-skin='deck'] .dock .slider.vol .sl-track, html[data-skin='deck'] .dock .slider.vol:hover .sl-track { height: 10px; margin-top: -5px; }
+html[data-skin='deck'] .dock .slider.vol .sl-thumb, html[data-skin='deck'] .dock .slider.vol:hover .sl-thumb { height: 20px; margin-top: -10px; }
+html[data-skin='deck'] .sl-tip { border-radius: calc(var(--r) * 0.6); font-family: var(--mono); bottom: 30px; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+/* настройки: input range */
+html[data-skin='deck'] input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: calc(var(--r) * 0.4); background: linear-gradient(to right, var(--accent) var(--p), rgba(var(--fg), .16) var(--p)); box-shadow: var(--well); }
+html[data-skin='deck'] input[type=range]::-webkit-slider-thumb { width: 10px; height: 20px; margin-top: -7px; border-radius: calc(var(--r) * 0.4); background: var(--key); box-shadow: inset 0 1px 0 var(--key-hi), inset 0 0 0 1px var(--key-edge), 0 2px 3px rgba(0,0,0,.5); transform: none; }
+html[data-skin='deck'] input[type=range]:hover::-webkit-slider-thumb, html[data-skin='deck'] input[type=range]:active::-webkit-slider-thumb { transform: none; background: var(--key-hov); }
+html[data-skin='deck'] .eq-band input::-webkit-slider-runnable-track { width: 6px; height: auto; background: linear-gradient(to top, var(--accent) var(--p), rgba(var(--fg), .16) var(--p)); }
+html[data-skin='deck'] .eq-band input::-webkit-slider-thumb { width: 20px; height: 10px; margin-top: 0; margin-left: -7px; }
+
+/* ---- транспорт: механические клавиши ---- */
+html[data-skin='deck'] .d-ctl { gap: 6px; }
+html[data-skin='deck'] .d-ctl .ib, html[data-skin='deck'] .d-ctl .play {
+  width: 40px; height: 32px; border-radius: calc(var(--r) * 0.8); color: var(--t1);
+  background: var(--key); box-shadow: inset 0 1px 0 var(--key-hi), inset 0 -2px 0 rgba(0,0,0,.25), 0 0 0 1px var(--key-edge), var(--key-shadow);
+  transition: transform .06s, box-shadow .06s, background .15s;
+}
+html[data-skin='deck'] .d-ctl .ib:hover, html[data-skin='deck'] .d-ctl .play:hover { background: var(--key-hov); transform: none; color: var(--t1); }
+html[data-skin='deck'] .d-ctl .ib:active, html[data-skin='deck'] .d-ctl .play:active {
+  transform: translateY(2px); box-shadow: inset 0 1px 3px rgba(0,0,0,.5), 0 0 0 1px var(--key-edge), 0 0 0 rgba(0,0,0,0); }
+html[data-skin='deck'] .d-ctl .play { width: 60px; height: 36px; margin: 0 4px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent) 55%, color-mix(in srgb, var(--accent) 85%, #000));
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.2), 0 0 0 1px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.6), 0 4px 5px -1px rgba(0,0,0,.5), 0 0 16px rgba(var(--accent-rgb), .35); }
+html[data-skin='deck'] .d-ctl .play:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent)); color: var(--on-accent); filter: brightness(1.06); }
+html[data-skin='deck'] .d-ctl .ib.tgl.on { color: var(--accent); }
+html[data-skin='deck'] .d-ctl .ib.tgl.on::after { bottom: 3px; }
+html[data-skin='deck'] .play.sm { width: 44px; height: 30px; border-radius: calc(var(--r) * 0.8); background: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px rgba(0,0,0,.5), 0 2px 0 rgba(0,0,0,.5); }
+html[data-skin='deck'] .play { border-radius: calc(var(--r) * 0.8); }
+html[data-skin='deck'] .play:hover { transform: none; }
+html[data-skin='deck'] .play:active { transform: translateY(2px); }
+
+/* ---- дисплей времени ---- */
+html[data-skin='deck'] .time {
+  width: 58px; padding: 4px 0; text-align: center; border-radius: calc(var(--r) * 0.6);
+  font-family: var(--mono); font-size: 12.5px; font-weight: 700; letter-spacing: .06em;
+  color: var(--lcd-fg); background: linear-gradient(180deg, #0a0602, var(--lcd)); text-shadow: 0 0 6px rgba(255,170,50,.85);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.12);
+}
+html[data-skin='deck'] .time:first-child { text-align: center; }
+html[data-skin='deck'][data-theme='light'] .time { text-shadow: 0 0 5px rgba(255,140,30,.6); }
+
+/* ---- док: обложка и подписи ---- */
+html[data-skin='deck'] .d-cover { border-radius: calc(var(--r) * 0.6); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 4px rgba(var(--fg), .05), 0 6px 12px -6px rgba(0,0,0,.6); }
+html[data-skin='deck'] .d-cover:hover, html[data-skin='deck'] .d-cover:active { transform: none; }
+html[data-skin='deck'] .d-title { letter-spacing: .04em; }
+html[data-skin='deck'] .d-artist { letter-spacing: .06em; text-transform: uppercase; font-size: 11px; font-weight: 600; }
+
+/* ---- Сейчас играет ---- */
+html[data-skin='deck'] .np { border-radius: var(--r); }
+html[data-skin='deck'] body:not(.viz-radial) .np-art { border-radius: calc(var(--r) * 0.8); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 8px rgba(var(--fg), .06), 0 0 0 9px rgba(0,0,0,.4), 0 30px 50px -26px rgba(0,0,0,.8); }
+html[data-skin='deck'] .np-artist { letter-spacing: .1em; text-transform: uppercase; font-size: 13px; font-weight: 700; color: var(--accent); text-shadow: 0 0 10px rgba(var(--accent-rgb), .3); }
+html[data-skin='deck'] .q-item { border-radius: calc(var(--r) * 0.6); }
+html[data-skin='deck'] .q-item:hover { background: rgba(var(--fg), .08); }
+html[data-skin='deck'] .q-item .d { font-family: var(--mono); }
+
+/* ---- настройки ---- */
+html[data-skin='deck'] .drawer { border-radius: var(--r); }
+html[data-skin='deck'] .dr-head { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+html[data-skin='deck'] .dr-head h2 { font-size: 15px; letter-spacing: .18em; }
+html[data-skin='deck'] .tabs { gap: 5px; }
+html[data-skin='deck'] .tab { position: relative; border-radius: calc(var(--r) * 0.6); height: 30px; background: var(--key); box-shadow: inset 0 1px 0 var(--key-hi), 0 0 0 1px var(--key-edge), 0 2px 0 var(--key-edge); color: var(--t2); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; font-weight: 800; }
+html[data-skin='deck'] .tab:hover { background: var(--key-hov); color: var(--t1); }
+html[data-skin='deck'] .tab:active { transform: translateY(2px); }
+html[data-skin='deck'] .tab.on { background: linear-gradient(180deg, #1c1208, #2a1a09); color: var(--lcd-fg); text-shadow: 0 0 6px rgba(255,170,50,.7); box-shadow: inset 0 2px 4px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.15); transform: translateY(1px); }
+html[data-skin='deck'] .fld-l b { letter-spacing: .02em; }
+html[data-skin='deck'] .fld-v output { font-family: var(--mono); color: var(--accent); }
+html[data-skin='deck'][data-theme='dark'] .fld-v output { color: var(--lcd-fg); }
+/* переключатель: рычажный тумблер в пазу, лампа при включении */
+html[data-skin='deck'] .sw { width: 42px; height: 24px; border-radius: calc(var(--r) * 0.6); background: linear-gradient(180deg, #0c0c0d, #1b1c1e); box-shadow: inset 0 2px 4px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.15); transition: background .2s, box-shadow .2s; }
+html[data-skin='deck'][data-theme='light'] .sw { background: linear-gradient(180deg, #8d9096, #a4a7ac); }
+html[data-skin='deck'] .sw::after { top: 3px; left: 3px; width: 17px; height: 18px; border-radius: calc(var(--r) * 0.4); background: var(--key); box-shadow: inset 0 1px 0 var(--key-hi), 0 0 0 1px var(--key-edge), 0 2px 3px rgba(0,0,0,.5); transition: transform .12s; }
+html[data-skin='deck'] .sw:active::after { width: 17px; }
+html[data-skin='deck'] .sw[aria-checked=true] { background: linear-gradient(180deg, #8a3f08, #d9741b); box-shadow: inset 0 2px 4px rgba(60,20,0,.7), 0 0 0 1px rgba(0,0,0,.55), 0 0 10px rgba(255,140,40,.55); }
+html[data-skin='deck'][data-theme='light'] .sw[aria-checked=true] { background: linear-gradient(180deg, #a62510, #ee5a30); box-shadow: inset 0 2px 4px rgba(60,10,0,.6), 0 0 0 1px rgba(40,10,0,.6), 0 0 8px rgba(255,80,30,.5); }
+html[data-skin='deck'] .sw[aria-checked=true]::after, html[data-skin='deck'] .sw[aria-checked=true]:active::after { transform: translateX(19px); }
+/* сегменты */
+html[data-skin='deck'] .seg { border-radius: calc(var(--r) * 0.8); background: var(--field); box-shadow: var(--well); padding: 3px; gap: 3px; }
+html[data-skin='deck'] .seg button { border-radius: calc(var(--r) * 0.6); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 800; }
+html[data-skin='deck'] .seg button:hover { background: rgba(var(--fg), .08); }
+html[data-skin='deck'] .seg button:active { transform: translateY(1px); }
+html[data-skin='deck'] .seg button.on { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 1px rgba(0,0,0,.4), 0 0 10px rgba(var(--accent-rgb), .4); }
+html[data-skin='deck'] .chip { border-radius: calc(var(--r) * 0.6); background: var(--key); box-shadow: inset 0 1px 0 var(--key-hi), 0 0 0 1px var(--key-edge), 0 2px 0 var(--key-edge); color: var(--t1); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 800; }
+html[data-skin='deck'] .chip:hover { background: var(--key-hov); }
+html[data-skin='deck'] .chip:active { transform: translateY(2px); }
+html[data-skin='deck'] .chip.on { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 1px rgba(0,0,0,.4), 0 0 10px rgba(var(--accent-rgb), .4); }
+html[data-skin='deck'] .preset i { border-radius: calc(var(--r) * 0.8); }
+html[data-skin='deck'] .preset.on i { box-shadow: 0 0 0 2px var(--base), 0 0 0 4px var(--accent); }
+html[data-skin='deck'] .skin-card { border-radius: calc(var(--r) * 0.8); }
+html[data-skin='deck'] .skin-card.on, html[data-skin='deck'] .skin-card[aria-checked=true] { box-shadow: 0 0 0 2px var(--accent), 0 0 12px rgba(var(--accent-rgb), .4); }
+html[data-skin='deck'] .screen { border-radius: calc(var(--r) * 0.6); box-shadow: var(--well); }
+html[data-skin='deck'] .screen::after { border-radius: 0; }
+html[data-skin='deck'] .screen button { border-radius: calc(var(--r) * 0.4); }
+html[data-skin='deck'] .keycap { border-radius: calc(var(--r) * 0.6); background: var(--key); box-shadow: inset 0 1px 0 var(--key-hi), 0 0 0 1px var(--key-edge), 0 2px 0 var(--key-edge); font-family: var(--mono); }
+html[data-skin='deck'] .keycap:hover { background: var(--key-hov); }
+html[data-skin='deck'] .keycap.rec { background: rgba(var(--accent-rgb), .25); box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 10px rgba(var(--accent-rgb), .4); }
+html[data-skin='deck'] .keys kbd { border-radius: calc(var(--r) * 0.4); font-family: var(--mono); }
+html[data-skin='deck'] .swatch { border-radius: calc(var(--r) * 0.6); }
+
+/* ---- меню, модалка, тосты, drop ---- */
+html[data-skin='deck'] .menu { border-radius: calc(var(--r) * 1); padding: 5px; }
+html[data-skin='deck'] .mi { border-radius: calc(var(--r) * 0.6); font-size: 13px; }
+html[data-skin='deck'] .mi:hover, html[data-skin='deck'] .mi:focus-visible { background: rgba(var(--amber), .2); box-shadow: inset 2px 0 0 var(--accent); }
+html[data-skin='deck'] .modal-wrap { background: rgba(0,0,0,.55); }
+html[data-skin='deck'] .modal { border-radius: calc(var(--r) * 1.2); box-shadow: var(--shadow); }
+html[data-skin='deck'] .modal input { border-radius: calc(var(--r) * 0.6); background: var(--field); box-shadow: var(--well); }
+html[data-skin='deck'] .modal input:focus { box-shadow: var(--well), 0 0 0 1.5px var(--accent); }
+html[data-skin='deck'] .toast { border-radius: calc(var(--r) * 0.8); background: linear-gradient(180deg, #0a0602, #150e05); color: var(--lcd-fg); font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; text-shadow: 0 0 6px rgba(255,170,50,.6); box-shadow: inset 0 1px 4px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.7), 0 0 0 3px rgba(var(--fg), .08), 0 10px 24px -10px rgba(0,0,0,.7); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-skin='deck'] .toast button { border-radius: calc(var(--r) * 0.4); color: #fff; }
+html[data-skin='deck'] .drop { background: color-mix(in srgb, var(--base) 88%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-skin='deck'] .drop-card { border-radius: calc(var(--r) * 1.2); border: 2px dashed rgba(var(--amber), .6); }
+
+/* ---- мини-режим ---- */
+html[data-skin='deck'] #mini { background: var(--brush), var(--panel); }
+html[data-skin='deck'] #mini::after { background: none; }
+html[data-skin='deck'] .m-bg { display: none; }
+html[data-skin='deck'] .m-cover { border-radius: calc(var(--r) * 0.6); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 4px rgba(var(--fg), .06); }
+html[data-skin='deck'] .m-title { letter-spacing: .04em; }
+html[data-skin='deck'] .m-artist { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+html[data-skin='deck'] .m-prog { height: 5px; background: #2c1a07; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); }
+html[data-skin='deck'] .m-prog i { background: linear-gradient(180deg, #ffcd78, #ff8c28); box-shadow: 0 0 8px rgba(255,150,40,.8); }
+html[data-skin='deck'] .m-ctl .ib { border-radius: calc(var(--r) * 0.8); }
+
+/* ---- раскладки ---- */
+html[data-skin='deck'][data-dock='top'] .dock { box-shadow: var(--shadow), inset 0 3px 0 rgba(0,0,0,.2); }
+html[data-skin='deck'][data-float='false'] :is(.sidebar, .dock) { border-radius: 0; }
+html[data-skin='deck'][data-float='false'][data-dock='bottom'] .dock { box-shadow: 0 -1px 0 var(--line), inset 0 1px 0 rgba(255,255,255,.08); }
+html[data-skin='deck'][data-float='false'][data-dock='top'] .dock { box-shadow: 0 1px 0 var(--line), inset 0 -1px 0 rgba(0,0,0,.3); }
+html[data-skin='deck'][data-float='false'][data-nav='top'] .sidebar { box-shadow: 0 1px 0 var(--line); }
+html[data-skin='deck'][data-rail='true'] .nav-item.active::before, html[data-skin='deck'][data-narrow='true'] .nav-item.active::before { left: 2px; }
+@media (max-width: 940px) {
+  html[data-skin='deck'] .d-ctl .ib { width: 34px; }
+  html[data-skin='deck'] .time { width: 50px; font-size: 11.5px; }
+}
+
+/* правая навигация: верхние винты не лезут под кнопки окна */
+html[data-skin='deck'][data-nav='right'] .sidebar::before { display: none; }
+
+/* навигация снизу и плеер сбоку */
+html[data-skin='deck'][data-float='false'][data-nav='bottom'] .sidebar { box-shadow: 0 -1px 0 var(--line); }

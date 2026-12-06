@@ -1,0 +1,53 @@
+{
+  "id": "console",
+  "name": "Студийный пульт",
+  "hint": "Фейдеры, LED-сегменты, каналы и малярный скотч",
+  "glass": false,
+  "ownColors": true,
+  "coverAccent": false,
+  "radius": 3,
+  "fonts": {
+    "ui": "Manrope",
+    "display": "\"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace"
+  },
+  "preview": {
+    "borderRadius": "3px",
+    "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.1), inset 0 -10px 0 -6px #35e07a"
+  },
+  "palette": {
+    "dark": {
+      "bg": "#17191c",
+      "blobs": ["#17191c", "#1b1d21", "#14161a"],
+      "accent": "#35e07a",
+      "accent2": "#f0b43c",
+      "onAccent": "#04150a",
+      "fg": "226,230,226",
+      "surface": "#1f2226",
+      "surface2": "#25282d",
+      "field": "#111316",
+      "line": "rgba(226,230,226,.13)",
+      "knob": "#d9dcd9",
+      "tipBg": "#0c0d0f",
+      "tipFg": "#e6eae6",
+      "danger": "#ff6b5e",
+      "shadow": "0 8px 22px -12px rgba(0,0,0,.8), 0 1px 2px rgba(0,0,0,.5)"
+    },
+    "light": {
+      "bg": "#c9c7bd",
+      "blobs": ["#c9c7bd", "#cfcdc3", "#c2c0b6"],
+      "accent": "#0b7a3b",
+      "accent2": "#b5471d",
+      "onAccent": "#ffffff",
+      "fg": "34,36,33",
+      "surface": "#dcdad0",
+      "surface2": "#e6e4da",
+      "field": "#c3c1b6",
+      "line": "rgba(34,36,33,.2)",
+      "knob": "#3a3d42",
+      "tipBg": "#26282b",
+      "tipFg": "#f0f2ee",
+      "danger": "#b3261e",
+      "shadow": "0 8px 20px -12px rgba(40,36,20,.5), 0 1px 2px rgba(40,36,20,.25)"
+    }
+  }
+}

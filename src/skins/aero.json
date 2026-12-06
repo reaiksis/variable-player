@@ -1,0 +1,42 @@
+{
+  "id": "aero",
+  "name": "Aero",
+  "hint": "Глянцевое стекло с бликом и свечением",
+  "glass": false,
+  "ownColors": false,
+  "radius": 8,
+  "fonts": {
+    "ui": "Segoe",
+    "display": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", system-ui, sans-serif"
+  },
+  "preview": {
+    "borderRadius": "7px",
+    "boxShadow": "0 0 0 1px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.55), inset 0 14px 12px -10px rgba(255,255,255,.7)"
+  },
+  "palette": {
+    "dark": {
+      "fg": "238,243,250",
+      "surface": "color-mix(in srgb, var(--base) 62%, rgba(255,255,255,.1))",
+      "surface2": "color-mix(in srgb, var(--base) 82%, rgba(255,255,255,.08))",
+      "field": "rgba(0,0,0,.28)",
+      "line": "rgba(255,255,255,.14)",
+      "knob": "#f2f6fb",
+      "tipBg": "rgba(14,18,26,.94)",
+      "tipFg": "#ffffff",
+      "danger": "#ff7a72",
+      "shadow": "0 6px 22px -6px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.4)"
+    },
+    "light": {
+      "fg": "18,28,44",
+      "surface": "color-mix(in srgb, var(--base) 48%, rgba(255,255,255,.5))",
+      "surface2": "color-mix(in srgb, var(--base) 30%, rgba(255,255,255,.88))",
+      "field": "rgba(255,255,255,.55)",
+      "line": "rgba(20,40,70,.18)",
+      "knob": "#ffffff",
+      "tipBg": "rgba(20,32,50,.94)",
+      "tipFg": "#ffffff",
+      "danger": "#c0182a",
+      "shadow": "0 6px 20px -6px rgba(20,50,90,.4), 0 1px 3px rgba(20,50,90,.25)"
+    }
+  }
+}

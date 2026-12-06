@@ -1,0 +1,53 @@
+{
+  "id": "terminal",
+  "name": "Терминал",
+  "hint": "Люминофор на чёрном, выбор — инверсией",
+  "glass": false,
+  "ownColors": true,
+  "coverAccent": false,
+  "radius": 0,
+  "fonts": {
+    "ui": "Mono",
+    "display": "\"SF Mono\", Menlo, \"Cascadia Code\", Consolas, monospace"
+  },
+  "preview": {
+    "borderRadius": "0px",
+    "boxShadow": "inset 0 0 0 1px #33ff66"
+  },
+  "palette": {
+    "dark": {
+      "bg": "#020703",
+      "blobs": ["#020703", "#020703", "#020703"],
+      "accent": "#33ff66",
+      "accent2": "#ffb000",
+      "onAccent": "#020703",
+      "fg": "51,255,102",
+      "surface": "#030a04",
+      "surface2": "#041006",
+      "field": "rgba(51,255,102,.08)",
+      "line": "rgba(51,255,102,.38)",
+      "knob": "#33ff66",
+      "tipBg": "#33ff66",
+      "tipFg": "#020703",
+      "danger": "#ff5f56",
+      "shadow": "none"
+    },
+    "light": {
+      "bg": "#d9dfd3",
+      "blobs": ["#d9dfd3", "#d9dfd3", "#d9dfd3"],
+      "accent": "#0f5a26",
+      "accent2": "#7a5200",
+      "onAccent": "#e6ebe0",
+      "fg": "20,70,36",
+      "surface": "#e3e8dd",
+      "surface2": "#ecf0e6",
+      "field": "rgba(20,70,36,.08)",
+      "line": "rgba(20,70,36,.5)",
+      "knob": "#0f5a26",
+      "tipBg": "#0f5a26",
+      "tipFg": "#e6ebe0",
+      "danger": "#a31515",
+      "shadow": "none"
+    }
+  }
+}

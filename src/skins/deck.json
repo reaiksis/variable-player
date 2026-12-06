@@ -1,0 +1,53 @@
+{
+  "id": "deck",
+  "name": "Hi-Fi дека",
+  "hint": "Шлифованный алюминий, янтарная шкала, клавиши",
+  "glass": false,
+  "ownColors": true,
+  "coverAccent": false,
+  "radius": 5,
+  "fonts": {
+    "ui": "Manrope",
+    "display": "\"Manrope\", -apple-system, \"Segoe UI\", system-ui, sans-serif"
+  },
+  "preview": {
+    "borderRadius": "3px",
+    "boxShadow": "inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.5)"
+  },
+  "palette": {
+    "dark": {
+      "bg": "#111113",
+      "blobs": ["#2a1a08", "#1a1a1d", "#3a2208"],
+      "accent": "#ffab40",
+      "accent2": "#ff5a36",
+      "onAccent": "#201200",
+      "fg": "238,233,224",
+      "surface": "#232528",
+      "surface2": "#292b2f",
+      "field": "rgba(0,0,0,.38)",
+      "line": "rgba(255,255,255,.1)",
+      "knob": "#d3d6da",
+      "tipBg": "#150e05",
+      "tipFg": "#ffbe5c",
+      "danger": "#ff6a57",
+      "shadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(0,0,0,.75), 0 12px 26px -12px rgba(0,0,0,.85)"
+    },
+    "light": {
+      "bg": "#c6c9cd",
+      "blobs": ["#d8dadd", "#b9bcc1", "#e6e7e9"],
+      "accent": "#b8240c",
+      "accent2": "#ff8a2a",
+      "onAccent": "#ffffff",
+      "fg": "20,21,24",
+      "surface": "#d3d6da",
+      "surface2": "#dcdfe2",
+      "field": "rgba(0,0,0,.09)",
+      "line": "rgba(0,0,0,.2)",
+      "knob": "#f4f5f6",
+      "tipBg": "#150e05",
+      "tipFg": "#ffbe5c",
+      "danger": "#b3001b",
+      "shadow": "inset 0 1px 0 rgba(255,255,255,.85), 0 0 0 1px rgba(50,54,60,.55), 0 10px 20px -12px rgba(0,0,0,.5)"
+    }
+  }
+}

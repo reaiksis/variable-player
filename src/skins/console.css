@@ -1,0 +1,303 @@
+/* Студийный пульт — скин Variable.
+   Фирменный приём: каналы. Список — полосы пульта с вертикальными разделителями колонок,
+   шапка — полоска малярного скотча с подписями, играющая строка — LED-сегмент слева.
+   Ползунки — фейдеры (прорезь + колпачок с белой риской), переключатели — кнопки с LED. */
+
+html[data-skin='console'] {
+  --slot: #050607; --slot-hi: rgba(255,255,255,.07);
+  --cap-a: rgba(255,255,255,.26); --cap-b: rgba(0,0,0,.34);
+  --cap-grey: #6b7078; --cap-red: #d4483d; --cap-amber: #e0a22e;
+  --tape: #d9d3bd; --tape-fg: #26261f; --tape-line: rgba(38,38,31,.28);
+  --bevel: rgba(255,255,255,.07); --edge: rgba(0,0,0,.55);
+  --led: var(--accent); --led-glow: 0 0 6px rgba(var(--accent-rgb), .85), 0 0 14px rgba(var(--accent-rgb), .45);
+  --metal: repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, rgba(0,0,0,.02) 1px 2px);
+}
+html[data-skin='console'][data-theme='light'] {
+  --slot: #55544c; --slot-hi: rgba(255,255,255,.55);
+  --cap-a: rgba(255,255,255,.3); --cap-b: rgba(0,0,0,.3);
+  --cap-grey: #4a4e55;
+  --tape: #efe8cf; --tape-fg: #2a2a22; --tape-line: rgba(42,42,34,.25);
+  --bevel: rgba(255,255,255,.7); --edge: rgba(60,56,40,.35);
+  --led-glow: 0 0 4px rgba(var(--accent-rgb), .55);
+  --metal: repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 1px, rgba(0,0,0,.015) 1px 2px);
+}
+html[data-skin='console'] body { font-family: var(--font); }
+
+/* ---- фон: сплошной металл ---- */
+html[data-skin='console'] #bg { background: var(--base) var(--metal); }
+html[data-skin='console'] .lay-mesh, html[data-skin='console'] .lay-cover,
+html[data-skin='console'] body.bg-cover .lay-cover.on, html[data-skin='console'] #bgImage, html[data-skin='console'] #bgVideo { display: none !important; }
+html[data-skin='console'] .bg-dim { background: transparent; }
+html[data-skin='console'] .bg-grain { opacity: .05; }
+
+/* ---- панели ---- */
+html[data-skin='console'] .glass {
+  background: var(--surface) var(--metal); border-radius: calc(var(--r) * 1.333); backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--bevel), var(--shadow);
+}
+html[data-skin='console'][data-float='false'] .glass { border-radius: 0; }
+html[data-skin='console'][data-float='false'][data-nav='left'] .sidebar { box-shadow: 1px 0 0 var(--edge), inset -1px 0 0 var(--bevel); }
+html[data-skin='console'][data-float='false'][data-nav='right'] .sidebar { box-shadow: -1px 0 0 var(--edge), inset 1px 0 0 var(--bevel); }
+html[data-skin='console'][data-float='false'][data-nav='top'] .sidebar { box-shadow: 0 1px 0 var(--edge), inset 0 -1px 0 var(--bevel); }
+html[data-skin='console'][data-float='false'][data-dock='bottom'] .dock { box-shadow: 0 -1px 0 var(--edge), inset 0 1px 0 var(--bevel); }
+html[data-skin='console'][data-float='false'][data-dock='top'] .dock { box-shadow: 0 1px 0 var(--edge), inset 0 -1px 0 var(--bevel); }
+html[data-skin='console'][data-translucent='false'] .glass { background: var(--surface) var(--metal) !important; }
+html[data-skin='console'] .glass-soft {
+  background: var(--field); border-radius: calc(var(--r) * 1); box-shadow: inset 0 1px 2px rgba(0,0,0,.45), inset 0 0 0 1px var(--edge), 0 1px 0 var(--bevel);
+}
+html[data-skin='console'] .search:focus-within { background: var(--field); box-shadow: inset 0 1px 2px rgba(0,0,0,.45), inset 0 0 0 1px var(--accent); }
+html[data-skin='console'] .search input { font-family: var(--display); font-size: 12.5px; }
+
+/* ---- типографика ---- */
+html[data-skin='console'] h1, html[data-skin='console'] h2, html[data-skin='console'] h3 { font-family: var(--font); letter-spacing: .02em; }
+html[data-skin='console'] .vh-text h1 { font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+html[data-skin='console'] .vh-text p, html[data-skin='console'] #viewSub { font-family: var(--display); font-size: 11.5px; letter-spacing: .04em; }
+html[data-skin='console'] .brand-name { font-family: var(--display); font-weight: 700; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; }
+html[data-skin='console'] .side-head { font-family: var(--display); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; }
+html[data-skin='console'] .nav-item em, html[data-skin='console'] .time, html[data-skin='console'] .fld-v output,
+html[data-skin='console'] .eq-band, html[data-skin='console'] .eq-band output, html[data-skin='console'] .q-item .d,
+html[data-skin='console'] .keycap, html[data-skin='console'] .keys kbd { font-family: var(--display); }
+html[data-skin='console'] .nav-item { font-size: 13px; }
+
+/* ---- кнопки ---- */
+html[data-skin='console'] .ib { border-radius: calc(var(--r) * 1); }
+html[data-skin='console'] .ib:hover { background: rgba(var(--fg), .1); }
+html[data-skin='console'] .ib:active { transform: translateY(1px); background: rgba(var(--fg), .16); }
+html[data-skin='console'] .ib.tgl.on, html[data-skin='console'] .ib.like.on {
+  color: var(--accent); background: rgba(var(--accent-rgb), .12); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .45), inset 0 -8px 10px -8px rgba(var(--accent-rgb), .5);
+}
+html[data-skin='console'] .ib.tgl.on:hover { background: rgba(var(--accent-rgb), .2); }
+html[data-skin='console'] .ib.tgl.on::after { bottom: 2px; width: 10px; height: 2px; margin-left: -5px; border-radius: calc(var(--r) * 0.333); background: var(--led); box-shadow: var(--led-glow); }
+html[data-skin='console'] .play {
+  border-radius: calc(var(--r) * 1.333); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #fff), var(--accent) 55%, color-mix(in srgb, var(--accent) 80%, #000));
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.45), 0 0 14px -2px rgba(var(--accent-rgb), .55), 0 2px 3px rgba(0,0,0,.4);
+}
+html[data-skin='console'] .play:hover { transform: none; filter: brightness(1.08); box-shadow: inset 0 0 0 1px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.45), 0 0 18px 0 rgba(var(--accent-rgb), .7), 0 2px 3px rgba(0,0,0,.4); }
+html[data-skin='console'] .play:active { transform: translateY(1px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.5), inset 0 2px 4px rgba(0,0,0,.35); }
+html[data-skin='console'] .btn {
+  border-radius: calc(var(--r) * 1); height: 34px; font-family: var(--display); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+  background: linear-gradient(180deg, rgba(var(--fg), .13), rgba(var(--fg), .05)); box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--bevel), 0 1px 2px rgba(0,0,0,.3);
+}
+html[data-skin='console'] .btn:hover { background: linear-gradient(180deg, rgba(var(--fg), .19), rgba(var(--fg), .09)); }
+html[data-skin='console'] .btn:active { transform: translateY(1px); box-shadow: inset 0 0 0 1px var(--edge), inset 0 2px 4px rgba(0,0,0,.35); }
+html[data-skin='console'] .btn.primary { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, #fff), var(--accent)); color: var(--on-accent); box-shadow: inset 0 0 0 1px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4), 0 0 12px -3px rgba(var(--accent-rgb), .6); }
+html[data-skin='console'] .btn.primary:hover { filter: brightness(1.08); }
+html[data-skin='console'] .btn.danger { color: var(--danger); }
+html[data-skin='console'] .wb { border-radius: calc(var(--r) * 1); }
+
+/* ---- навигация ---- */
+html[data-skin='console'] .nav-item { border-radius: calc(var(--r) * 1); }
+html[data-skin='console'] .nav-item:hover { background: rgba(var(--fg), .08); }
+html[data-skin='console'] .nav-item:active { transform: translateY(1px); }
+html[data-skin='console'] .nav-item.active {
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), .16), rgba(var(--accent-rgb), .03)); color: var(--t1);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 3px 0 0 var(--accent);
+}
+html[data-skin='console'][data-nav-axis='h'] .nav-item.active { background: rgba(var(--accent-rgb), .12); box-shadow: inset 0 0 0 1px var(--edge), inset 0 -3px 0 var(--accent); }
+html[data-skin='console'] .nav-item.drop-on { background: rgba(var(--accent-rgb), .25); }
+
+/* ---- список: каналы пульта ---- */
+html[data-skin='console'] .list-head {
+  height: 26px; margin: 0 10px 6px 4px; padding: 0 6px; border-radius: calc(var(--r) * 0.333); border-bottom: 0;
+  font-family: var(--display); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tape-fg);
+  background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%, rgba(0,0,0,.06)) , var(--tape);
+  box-shadow: 0 1px 2px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.06);
+}
+html[data-skin='console'] .list-head .sortable:hover, html[data-skin='console'] .list-head .sortable.on { color: #000; }
+html[data-skin='console'] .list-head :is(.c-num, .c-title, .c-album, .c-dur) {
+  align-self: stretch; display: flex; align-items: center; min-width: 0; padding-left: 8px; box-shadow: inset -1px 0 0 var(--tape-line);
+}
+html[data-skin='console'] .list-head .c-num { justify-content: center; padding-left: 0; }
+html[data-skin='console'] .list-head .c-dur { justify-content: flex-end; padding-right: 8px; }
+html[data-skin='console'] .row { border-radius: calc(var(--r) * 0.667); position: relative; box-shadow: inset 0 -1px 0 rgba(var(--fg), .07); }
+html[data-skin='console'] .row:hover { background: rgba(var(--fg), .07); }
+html[data-skin='console'] .row.sel { background: rgba(var(--fg), .12); box-shadow: inset 0 0 0 1px rgba(var(--fg), .22); }
+html[data-skin='console'] .row.cur { background: linear-gradient(90deg, rgba(var(--accent-rgb), .14), rgba(var(--accent-rgb), .03) 60%); box-shadow: inset 0 -1px 0 rgba(var(--fg), .07); }
+html[data-skin='console'] .row.cur.sel { box-shadow: inset 0 0 0 1px rgba(var(--fg), .22); }
+html[data-skin='console'] .row.cur::before {
+  content: ""; position: absolute; left: 0; top: 5px; bottom: 5px; width: 4px; border-radius: calc(var(--r) * 0.333); background: var(--led); box-shadow: var(--led-glow);
+}
+html[data-skin='console'] .row :is(.c-num, .c-title, .c-album, .c-dur) { align-self: stretch; }
+html[data-skin='console'] .row .c-title { padding-left: 10px; }
+html[data-skin='console'] .row .c-album { display: flex; align-items: center; padding-left: 10px; font-size: 12.5px; }
+html[data-skin='console'] .row .c-album, html[data-skin='console'] .row .c-dur { white-space: nowrap; }
+html[data-skin='console'] .row .c-dur { display: flex; align-items: center; justify-content: flex-end; font-family: var(--display); font-size: 12px; }
+html[data-skin='console'] .row :is(.c-num, .c-title, .c-album, .c-dur) { box-shadow: inset -1px 0 0 rgba(var(--fg), .1); }
+html[data-skin='console'] .row .c-num { font-family: var(--display); font-size: 12px; }
+html[data-skin='console'] .row.cur .t { color: var(--accent); }
+html[data-skin='console'] .row .rp { border-radius: calc(var(--r) * 1); }
+html[data-skin='console'] .eqi i { border-radius: 0; width: 3px; box-shadow: 0 0 5px rgba(var(--accent-rgb), .6); }
+html[data-skin='console'] .cv, html[data-skin='console'] .q-item .cv { border-radius: calc(var(--r) * 0.667); box-shadow: 0 0 0 1px var(--edge); }
+html[data-skin='console'] .scan-bar { border-radius: calc(var(--r) * 0.667); background: var(--field); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); font-family: var(--display); font-size: 11.5px; }
+html[data-skin='console'] .scan-fill { background: rgba(var(--accent-rgb), .45); }
+html[data-skin='console'] ::-webkit-scrollbar-thumb { border-radius: calc(var(--r) * 0.333); background: rgba(var(--fg), .22); background-clip: content-box; }
+
+/* ---- сетка ---- */
+html[data-skin='console'] .card { border-radius: calc(var(--r) * 1); box-shadow: inset 0 0 0 1px rgba(var(--fg), .08); }
+html[data-skin='console'] .card:hover { background: rgba(var(--fg), .07); box-shadow: inset 0 0 0 1px rgba(var(--fg), .2), inset 0 -3px 0 var(--accent); }
+html[data-skin='console'] .card:active { transform: translateY(1px); }
+html[data-skin='console'] .card-art { border-radius: calc(var(--r) * 0.667); box-shadow: 0 0 0 1px var(--edge), 0 6px 14px -8px rgba(0,0,0,.6); }
+html[data-skin='console'] .card:hover .card-art { transform: none; box-shadow: 0 0 0 1px var(--edge), 0 6px 14px -8px rgba(0,0,0,.6); }
+html[data-skin='console'] .card.round .card-art { border-radius: 50%; }
+html[data-skin='console'] .card b { font-size: 13px; }
+html[data-skin='console'] .empty-art { border-radius: calc(var(--r) * 1.333); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #fff), var(--accent)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.4), 0 0 24px -4px rgba(var(--accent-rgb), .55); }
+html[data-skin='console'] .drop { backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--base) 85%, transparent); }
+html[data-skin='console'] .drop-card { border-radius: calc(var(--r) * 1.333); border: 2px dashed rgba(var(--fg), .45); }
+
+/* ---- фейдеры ---- */
+html[data-skin='console'] .slider { height: 24px; border-radius: calc(var(--r) * 0.667); --capc: var(--cap-red); }
+html[data-skin='console'] .slider.vol { --capc: var(--cap-amber); }
+html[data-skin='console'] .sl-track, html[data-skin='console'] .slider:hover .sl-track, html[data-skin='console'] .slider.drag .sl-track {
+  height: 6px; margin-top: -3px; border-radius: calc(var(--r) * 0.333); background: var(--slot); box-shadow: inset 0 1px 2px rgba(0,0,0,.8), 0 1px 0 var(--slot-hi);
+}
+html[data-skin='console'] .sl-fill, html[data-skin='console'] .slider:hover .sl-fill, html[data-skin='console'] .slider.drag .sl-fill {
+  border-radius: 0; background: var(--accent); opacity: .85; box-shadow: 0 0 6px rgba(var(--accent-rgb), .8);
+}
+html[data-skin='console'] .sl-thumb, html[data-skin='console'] .slider:hover .sl-thumb, html[data-skin='console'] .slider.drag .sl-thumb {
+  width: 12px; height: 22px; margin: -11px 0 0 -6px; border-radius: calc(var(--r) * 0.667); transform: none;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(180deg, var(--cap-a), transparent 45%, var(--cap-b)), var(--capc);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.35), 0 3px 5px rgba(0,0,0,.5);
+}
+html[data-skin='console'] .slider.drag .sl-thumb { filter: brightness(1.15); }
+html[data-skin='console'] .sl-tip { border-radius: calc(var(--r) * 0.667); font-family: var(--display); font-size: 11px; bottom: 28px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+html[data-skin='console'] input[type=range] { --capc: var(--cap-grey); height: 24px; }
+html[data-skin='console'] input[type=range]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: calc(var(--r) * 0.333); box-shadow: inset 0 1px 2px rgba(0,0,0,.8), 0 1px 0 var(--slot-hi);
+  background: linear-gradient(to right, rgba(var(--accent-rgb), .9) var(--p), var(--slot) var(--p));
+}
+html[data-skin='console'] input[type=range]::-webkit-slider-thumb, html[data-skin='console'] input[type=range]:hover::-webkit-slider-thumb, html[data-skin='console'] input[type=range]:active::-webkit-slider-thumb {
+  width: 12px; height: 22px; margin-top: -8px; border-radius: calc(var(--r) * 0.667); transform: none;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(180deg, var(--cap-a), transparent 45%, var(--cap-b)), var(--capc);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.35), 0 3px 5px rgba(0,0,0,.5);
+}
+html[data-skin='console'] input[type=range]:active::-webkit-slider-thumb { filter: brightness(1.18); }
+/* вертикальные полосы эквалайзера */
+html[data-skin='console'] .eq-band input { height: 236px; width: 30px; }
+html[data-skin='console'] .eq-band input::-webkit-slider-runnable-track {
+  width: 6px; height: auto; background: linear-gradient(to top, rgba(var(--accent-rgb), .9) var(--p), var(--slot) var(--p));
+}
+html[data-skin='console'] .eq-band input::-webkit-slider-thumb, html[data-skin='console'] .eq-band input:hover::-webkit-slider-thumb, html[data-skin='console'] .eq-band input:active::-webkit-slider-thumb {
+  width: 22px; height: 12px; margin-top: 0; margin-left: -8px;
+  background:
+    linear-gradient(180deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, var(--cap-a), transparent 45%, var(--cap-b)), var(--capc);
+}
+html[data-skin='console'] .eq-band.pre { border-right-color: var(--line); }
+
+/* ---- плеер-бар ---- */
+html[data-skin='console'] .dock { border-radius: calc(var(--r) * 1.333); }
+html[data-skin='console'] .d-cover, html[data-skin='console'] .m-cover { border-radius: calc(var(--r) * 0.667); box-shadow: 0 0 0 1px var(--edge), 0 4px 10px -4px rgba(0,0,0,.6); }
+html[data-skin='console'] .d-cover:hover { transform: none; }
+html[data-skin='console'] .d-title { font-size: 14px; }
+html[data-skin='console'] .d-artist { font-family: var(--display); font-size: 11.5px; }
+html[data-skin='console'] .time {
+  width: 50px; padding: 3px 0; text-align: center; font-size: 11.5px; color: var(--accent); border-radius: calc(var(--r) * 0.667);
+  background: var(--field); box-shadow: inset 0 1px 2px rgba(0,0,0,.55), 0 1px 0 var(--bevel); text-shadow: 0 0 6px rgba(var(--accent-rgb), .45);
+}
+html[data-skin='console'] .time:first-child { text-align: center; }
+
+/* ---- переключатели: кнопки с LED ---- */
+html[data-skin='console'] .sw {
+  width: 44px; height: 24px; border-radius: calc(var(--r) * 1); background: var(--slot);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.8), inset 0 0 0 1px var(--edge), 0 1px 0 var(--slot-hi); transition: background .2s, box-shadow .2s;
+}
+html[data-skin='console'] .sw::after {
+  top: 3px; left: 3px; width: 18px; height: 18px; border-radius: calc(var(--r) * 0.667);
+  background: linear-gradient(180deg, var(--cap-a), transparent 50%, var(--cap-b)), #6d7178;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3), 0 2px 3px rgba(0,0,0,.5); transition: transform .18s var(--ease), background .2s;
+}
+html[data-skin='console'] .sw:active::after { width: 18px; }
+html[data-skin='console'] .sw[aria-checked='true'] { background: rgba(var(--accent-rgb), .22); box-shadow: inset 0 1px 3px rgba(0,0,0,.6), inset 0 0 0 1px var(--accent), 0 0 10px -2px rgba(var(--accent-rgb), .7); }
+html[data-skin='console'] .sw[aria-checked='true']::after {
+  transform: translateX(20px); background: linear-gradient(180deg, rgba(255,255,255,.4), transparent 55%, rgba(0,0,0,.22)), var(--accent);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.5), var(--led-glow);
+}
+html[data-skin='console'] .sw[aria-checked='true']:active::after { transform: translateX(20px); }
+
+/* ---- настройки ---- */
+html[data-skin='console'] .drawer { border-radius: calc(var(--r) * 1.333); background: var(--surface-2) var(--metal); }
+html[data-skin='console'] .dr-head h2 { font-family: var(--display); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+html[data-skin='console'] .tab {
+  border-radius: calc(var(--r) * 0.667); height: 30px; font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(var(--fg), .05); box-shadow: inset 0 0 0 1px rgba(var(--fg), .1);
+}
+html[data-skin='console'] .tab:hover { background: rgba(var(--fg), .1); }
+html[data-skin='console'] .tab.on { background: rgba(var(--accent-rgb), .14); color: var(--t1); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .5), inset 0 -3px 0 var(--accent); }
+html[data-skin='console'] .sec > h3 {
+  display: inline-block; font-family: var(--display); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--tape-fg); background: var(--tape); padding: 3px 8px; border-radius: calc(var(--r) * 0.333); box-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+html[data-skin='console'] .fld-l b { font-size: 13px; }
+html[data-skin='console'] .seg { border-radius: calc(var(--r) * 1); gap: 2px; background: var(--field); box-shadow: inset 0 1px 3px rgba(0,0,0,.5), inset 0 0 0 1px var(--edge); }
+html[data-skin='console'] .seg button { border-radius: calc(var(--r) * 0.667); font-family: var(--display); font-size: 11px; letter-spacing: .03em; }
+html[data-skin='console'] .seg.five button { font-size: 10.5px; }
+html[data-skin='console'] .seg button:hover { background: rgba(var(--fg), .08); }
+html[data-skin='console'] .seg button:active { transform: translateY(1px); }
+html[data-skin='console'] .seg button.on {
+  color: var(--t1); background: linear-gradient(180deg, rgba(var(--fg), .22), rgba(var(--fg), .1));
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--bevel), inset 0 -2px 0 var(--accent), 0 0 8px -2px rgba(var(--accent-rgb), .5);
+}
+html[data-skin='console'] .chip { border-radius: calc(var(--r) * 0.667); font-family: var(--display); font-size: 11px; box-shadow: inset 0 0 0 1px rgba(var(--fg), .12); }
+html[data-skin='console'] .chip.on { background: rgba(var(--accent-rgb), .22); color: var(--t1); box-shadow: inset 0 0 0 1px var(--accent), 0 0 8px -2px rgba(var(--accent-rgb), .6); }
+html[data-skin='console'] .preset i { border-radius: calc(var(--r) * 1); }
+html[data-skin='console'] .preset i::after { border-radius: calc(var(--r) * 0.667); }
+html[data-skin='console'] .preset.on i { box-shadow: 0 0 0 2px var(--surface-2), 0 0 0 4px var(--accent); }
+html[data-skin='console'] .swatch { border-radius: calc(var(--r) * 1); }
+html[data-skin='console'] .screen { border-radius: calc(var(--r) * 1); }
+html[data-skin='console'] .screen::after { border-radius: 0; }
+html[data-skin='console'] .screen button { border-radius: calc(var(--r) * 0.667); }
+html[data-skin='console'] .screen button.on { background: var(--accent); box-shadow: var(--led-glow); }
+html[data-skin='console'] .keycap { border-radius: calc(var(--r) * 1); font-size: 11.5px; }
+html[data-skin='console'] .keycap.rec { box-shadow: inset 0 0 0 1.5px var(--accent), var(--led-glow); }
+html[data-skin='console'] .keys kbd { border-radius: calc(var(--r) * 0.667); font-family: var(--display); }
+html[data-skin='console'] .preset .del { border-radius: calc(var(--r) * 0.667); }
+html[data-skin='console'] .skin-card { border-radius: calc(var(--r) * 1); }
+html[data-skin='console'] .skin-card.on { box-shadow: 0 0 0 2px var(--accent), var(--led-glow); }
+
+/* ---- меню, модалка, тосты ---- */
+html[data-skin='console'] .menu { border-radius: calc(var(--r) * 1); padding: 4px; background: var(--surface-2) var(--metal); box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--bevel), 0 14px 30px -10px rgba(0,0,0,.65); }
+html[data-skin='console'] .mi { border-radius: calc(var(--r) * 0.667); height: 32px; }
+html[data-skin='console'] .mi:hover, html[data-skin='console'] .mi:focus-visible { background: rgba(var(--accent-rgb), .15); box-shadow: inset 3px 0 0 var(--accent); }
+html[data-skin='console'] .mi-label { font-family: var(--display); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+html[data-skin='console'] .modal-wrap { background: rgba(0,0,0,.5); }
+html[data-skin='console'] .modal { border-radius: calc(var(--r) * 1.333); background: var(--surface-2) var(--metal); box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--bevel), 0 24px 50px -16px rgba(0,0,0,.75); }
+html[data-skin='console'] .modal h3 { font-family: var(--display); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+html[data-skin='console'] .modal input { border-radius: calc(var(--r) * 0.667); background: var(--field); box-shadow: inset 0 1px 3px rgba(0,0,0,.5), inset 0 0 0 1px var(--edge); font-family: var(--display); }
+html[data-skin='console'] .modal input:focus { box-shadow: inset 0 1px 3px rgba(0,0,0,.5), inset 0 0 0 1px var(--accent); }
+html[data-skin='console'] .toast { border-radius: calc(var(--r) * 1); font-family: var(--display); font-size: 12.5px; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px rgba(255,255,255,.12), 0 12px 28px -10px rgba(0,0,0,.7); }
+
+/* ---- сейчас играет ---- */
+html[data-skin='console'] .np { border-radius: calc(var(--r) * 1.333); }
+html[data-skin='console'] .np-art { border-radius: calc(var(--r) * 1); box-shadow: 0 0 0 1px var(--edge), 0 24px 50px -22px rgba(0,0,0,.75); }
+html[data-skin='console'] body.viz-radial .np-art { border-radius: 50%; }
+html[data-skin='console'] .np-title { text-transform: uppercase; letter-spacing: .04em; font-weight: 800; }
+html[data-skin='console'] .np-artist { font-family: var(--display); font-size: 14px; }
+html[data-skin='console'] .np-queue h3 { font-family: var(--display); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+html[data-skin='console'] .q-item { border-radius: calc(var(--r) * 0.667); box-shadow: inset 0 -1px 0 rgba(var(--fg), .07); }
+html[data-skin='console'] .q-item:hover { background: rgba(var(--fg), .07); }
+
+/* ---- мини-режим ---- */
+html[data-skin='console'] #mini { background: var(--base) var(--metal); }
+html[data-skin='console'] .m-bg { display: none; }
+html[data-skin='console'] #mini::after { background: transparent; }
+html[data-skin='console'] .m-title { font-size: 14px; }
+html[data-skin='console'] .m-artist { font-family: var(--display); font-size: 11.5px; }
+html[data-skin='console'] .m-prog { height: 5px; background: var(--slot); box-shadow: inset 0 1px 2px rgba(0,0,0,.7); }
+html[data-skin='console'] .m-prog i { background: var(--accent); box-shadow: 0 0 8px rgba(var(--accent-rgb), .8); }
+
+html[data-skin='console']:focus-visible, html[data-skin='console'] :focus-visible { outline-color: var(--accent); border-radius: calc(var(--r) * 1); }
+
+/* светлая: разделители каналов контрастнее */
+html[data-skin='console'][data-theme='light'] .row :is(.c-num, .c-title, .c-album, .c-dur) { box-shadow: inset -1px 0 0 rgba(var(--fg), .24); }
+html[data-skin='console'][data-theme='light'] .row { box-shadow: inset 0 -1px 0 rgba(var(--fg), .16); }
+html[data-skin='console'][data-theme='light'] .row.sel, html[data-skin='console'][data-theme='light'] .row.cur.sel { box-shadow: inset 0 0 0 1px rgba(var(--fg), .35); }
+
+/* узкое окно: колонка альбома прячется, как в базе */
+@media (max-width: 1080px) { html[data-skin='console'] .row .c-album { display: none; } }
+
+/* навигация снизу и плеер сбоку */
+html[data-skin='console'][data-float='false'][data-nav='bottom'] .sidebar { box-shadow: 0 -1px 0 var(--edge), inset 0 1px 0 var(--bevel); }

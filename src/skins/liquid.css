@@ -1,0 +1,126 @@
+/* Жидкое стекло — фирменный скин Variable.
+   Идея: панели — толстые капли стекла над музыкой. Фон под ними почти не размыт, зато у кромки
+   загибается (js/glass.js даёт каждой панели свой SVG-фильтр преломления), по краю бежит блик,
+   который поворачивается вслед за курсором. Активные элементы — стеклянные капли, нажатие пружинит. */
+
+html[data-skin='liquid'] { --glass-a: var(--glass-op); --rim: .75; --rim2: .32; --bead: rgba(255,255,255,.1); --bead-rim: rgba(255,255,255,.34);
+  --lg-tone: brightness(.84) saturate(1.45); --iris: .85; --lg-shadow: 0 18px 40px -18px rgba(0,0,0,.55), 0 2px 6px -2px rgba(0,0,0,.25); }
+html[data-skin='liquid'][data-theme='light'] { --glass-a: calc(var(--glass-op) * 1.6 + .04); --rim: 1; --rim2: .7; --bead: rgba(255,255,255,.45); --bead-rim: rgba(255,255,255,.95);
+  --lg-tone: brightness(1.05) saturate(1.3); --iris: 1; --lg-shadow: 0 18px 40px -20px rgba(20,30,70,.35), 0 2px 6px -2px rgba(20,30,70,.15); }
+
+/* фон: меньше размытия, чем у матовых скинов — линзе нужно что преломлять */
+html[data-skin='liquid'] .lay-cover { filter: blur(calc(14px + var(--bg-blur))) saturate(1.7) brightness(.62); }
+html[data-skin='liquid'][data-theme='light'] .lay-cover { filter: blur(calc(14px + var(--bg-blur))) saturate(1.35) brightness(1.08); }
+html[data-skin='liquid'] body.bg-cover .lay-cover.on { opacity: 1; }
+html[data-skin='liquid'] .lay-mesh i { opacity: 1; }
+
+/* ---- материал ---- */
+html[data-skin='liquid'] .glass {
+  background: linear-gradient(180deg, rgba(255,255,255, calc(var(--glass-a) * 1.4)), rgba(255,255,255, calc(var(--glass-a) * .4)));
+  -webkit-backdrop-filter: blur(calc(var(--blur) + 6px)) var(--lg-tone); backdrop-filter: blur(calc(var(--blur) + 6px)) var(--lg-tone);
+  box-shadow: var(--lg-shadow);
+}
+/* преломление: фильтр строит glass.js (почти без размытия — фон виден, у кромки загибается); пока его нет — лёгкое размытие */
+html[data-skin='liquid'][data-lens='true'] .glass { -webkit-backdrop-filter: var(--lg, blur(8px)) var(--lg-tone); backdrop-filter: var(--lg, blur(8px)) var(--lg-tone); }
+/* прозрачность выключена: плотная ровная поверхность без стекла */
+html[data-skin='liquid'][data-translucent='false'] .glass { background: color-mix(in srgb, var(--base) 92%, rgb(var(--fg))) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* кромка: блик ярче со стороны света, угол --la двигается за курсором */
+html[data-skin='liquid'] .glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: linear-gradient(var(--la, 120deg), rgba(255,255,255, var(--rim)) 0%, rgba(255,255,255,.18) 14%, rgba(255,255,255,.04) 38%, rgba(255,255,255,.04) 62%, rgba(255,255,255,.16) 86%, rgba(255,255,255, var(--rim2)) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* радужный край — как в iOS 26 / Telegram: не сплошная радуга, а короткие цветные отсветы
+   на концах бликовых дуг, там, где кромка скругляется (дисперсия в толстом стекле). */
+/* капля: отсветы внутри кольца у концов верхней и нижней дуги */
+html[data-skin='liquid'] .nav-blob::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 2px; opacity: 0; transition: opacity .35s;
+  background:
+    radial-gradient(22% 60% at 14% 0%, hsl(190 100% 70% / .95), transparent 70%),
+    radial-gradient(16% 55% at 30% 0%, hsl(300 100% 75% / .7), transparent 70%),
+    radial-gradient(22% 60% at 86% 100%, hsl(40 100% 65% / .95), transparent 70%),
+    radial-gradient(16% 55% at 68% 100%, hsl(170 100% 62% / .7), transparent 70%),
+    radial-gradient(14% 60% at 10% 100%, hsl(260 100% 75% / .85), transparent 70%),
+    radial-gradient(14% 60% at 90% 0%, hsl(340 100% 72% / .8), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html[data-skin='liquid'][data-chroma='true'] .nav-blob:is(.drag, .flow)::after { opacity: .9; }
+html[data-skin='liquid'][data-translucent='false'] :is(.glass, .nav-blob)::before { background: linear-gradient(var(--la, 120deg), rgba(255,255,255,.3), rgba(255,255,255,.05) 40%, rgba(255,255,255,.05) 60%, rgba(255,255,255,.15)); }
+/* толщина стекла: свет собирается у края, сверху мягкий отсвет — под содержимым панели */
+html[data-skin='liquid'] .glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 0 14px -6px rgba(255,255,255,.22);
+  background: radial-gradient(120% 60% at calc(var(--lx, .3) * 100%) -14%, rgba(255,255,255,.07), transparent 60%);
+}
+html[data-skin='liquid'][data-theme='light'] .glass::after { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.35), inset 0 0 16px -6px rgba(255,255,255,.55); }
+
+/* всплывающие слои плотнее: на них читают текст */
+html[data-skin='liquid'] :is(.drawer, .menu) { background: linear-gradient(180deg, color-mix(in srgb, var(--base) 42%, rgba(255,255,255,.08)), color-mix(in srgb, var(--base) 58%, rgba(255,255,255,.03))); }
+html[data-skin='liquid'][data-theme='light'] :is(.drawer, .menu) { background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.46)); }
+/* на них читают текст: сначала густой мат, потом линза — кромка живая, а под текстом спокойно */
+html[data-skin='liquid'][data-lens='true'] :is(.drawer, .menu) { -webkit-backdrop-filter: blur(26px) var(--lg, blur(0px)) saturate(1.5); backdrop-filter: blur(26px) var(--lg, blur(0px)) saturate(1.5); }
+html[data-skin='liquid'] .modal { background: color-mix(in srgb, var(--base) 66%, rgba(255,255,255,.08)); -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 .5px rgba(255,255,255,.2), var(--shadow); }
+html[data-skin='liquid'][data-theme='light'] .modal { background: rgba(255,255,255,.7); }
+html[data-skin='liquid'] .toast { background: color-mix(in srgb, var(--base) 50%, rgba(20,22,28,.6)); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 .5px rgba(255,255,255,.18), 0 16px 40px -14px rgba(0,0,0,.7); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
+
+/* край прокрутки: список мягко уходит под шапку, а не обрезается */
+html[data-skin='liquid'] .scroller { -webkit-mask: linear-gradient(to bottom, transparent 0, #000 16px); mask: linear-gradient(to bottom, transparent 0, #000 16px); }
+
+/* ---- капли: выбор и нажатие ---- */
+.nav-blob { display: none; }
+html[data-skin='liquid'] .nav-blob {
+  display: block; position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; border-radius: var(--r-pill); pointer-events: none;
+  background: rgba(255,255,255,.08);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), inset 0 2px 1px -1px rgba(255,255,255,.6), inset 0 -2px 1px -1px rgba(255,255,255,.32), inset 0 0 12px rgba(0,0,0,.2), 0 8px 18px -10px rgba(0,0,0,.5);
+
+  transition: transform .55s var(--spring), width .55s var(--spring), height .4s var(--spring), opacity .2s;
+}
+html[data-skin='liquid'] .nav-blob.stretch { transition-duration: .32s; }
+html[data-skin='liquid'] .nav-blob::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(var(--la, 120deg), rgba(255,255,255,.7), rgba(255,255,255,.08) 35%, rgba(255,255,255,.08) 65%, rgba(255,255,255,.4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html[data-skin='liquid'][data-theme='light'] .nav-blob { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1px rgba(20,30,60,.16), inset 0 2px 1px -1px #fff, inset 0 -2px 1px -1px rgba(255,255,255,.7), inset 0 0 12px rgba(20,30,60,.08), 0 8px 18px -10px rgba(20,30,70,.35); }
+/* поднятая капля: почти пустое стекло-лупа над пунктами, сквозь неё видно увеличенную иконку */
+html[data-skin='liquid'] .nav-blob.drag { transition: none; }
+html[data-skin='liquid'] .nav-blob:is(.drag, .flow) { z-index: 2; background: rgba(255,255,255,.03);
+  -webkit-backdrop-filter: var(--lg, blur(0px)) brightness(1.1) saturate(1.5); backdrop-filter: var(--lg, blur(0px)) brightness(1.1) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), inset 0 3px 2px -2px rgba(255,255,255,.85), inset 0 -3px 2px -2px rgba(255,255,255,.45), inset 0 0 16px rgba(0,0,0,.22), 0 14px 28px -10px rgba(0,0,0,.55); }
+html[data-skin='liquid'][data-theme='light'] .nav-blob:is(.drag, .flow) { background: rgba(255,255,255,.12); }
+html[data-skin='liquid'] .nav .nav-item { transition: background .18s, color .18s, transform .35s var(--spring); }
+html[data-skin='liquid'] .nav .nav-item.lens { transform: scale(1.08); color: var(--t1); }
+html[data-skin='liquid'] .nav .nav-item.lens .ic { color: var(--accent); }
+html[data-skin='liquid'] .nav:has(.nav-blob.drag) .nav-item:not(.lens) { color: var(--t2); }
+html[data-skin='liquid'] .nav:has(.nav-blob.drag) .nav-item.active:not(.lens) .ic { color: inherit; }
+html[data-skin='liquid'] .nav .nav-item { z-index: 1; border-radius: var(--r-pill); } /* наведение и фокус — той же формы, что капля */
+html[data-skin='liquid'] .nav .nav-item.active { background: transparent; box-shadow: none; }
+html[data-skin='liquid'] .nav-item.active:not(.nav .nav-item) { background: var(--bead); box-shadow: inset 0 1px 0 var(--bead-rim), inset 0 0 0 .5px rgba(255,255,255,.14); }
+
+/* главная кнопка — стеклянная бусина цвета акцента */
+html[data-skin='liquid'] .play {
+  background: radial-gradient(120% 90% at 30% 15%, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent) 55%, color-mix(in srgb, var(--accent) 80%, #000));
+  box-shadow: 0 10px 26px -10px rgba(var(--accent-rgb), .9), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.18), inset 0 0 0 .5px rgba(255,255,255,.35);
+  transition: transform .45s var(--spring), border-radius .45s var(--spring), box-shadow .25s, background .6s;
+}
+html[data-skin='liquid'] .play:active { transform: scale(.9, .84); transition-duration: .08s; }
+/* круглые кнопки: при наведении проступает капля */
+html[data-skin='liquid'] .ib:hover { background: var(--bead); box-shadow: inset 0 1px 0 var(--bead-rim), inset 0 0 0 .5px rgba(255,255,255,.12); }
+html[data-skin='liquid'] .ib:active { transform: scale(.86, .8); }
+html[data-skin='liquid'] .btn { background: var(--bead); box-shadow: inset 0 1px 0 var(--bead-rim), inset 0 0 0 .5px rgba(255,255,255,.14); }
+html[data-skin='liquid'] .btn:active { transform: scale(.94, .9); }
+html[data-skin='liquid'] .btn.primary { background: var(--accent); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 8px 20px -10px rgba(var(--accent-rgb), .9); }
+html[data-skin='liquid'] .glass-soft { background: var(--bead); box-shadow: inset 0 1px 0 var(--bead-rim), inset 0 0 0 .5px rgba(255,255,255,.12); }
+html[data-skin='liquid'] .seg button.on { background: var(--bead); box-shadow: inset 0 1px 0 var(--bead-rim), inset 0 0 0 .5px rgba(255,255,255,.16), 0 4px 12px -6px rgba(0,0,0,.4); }
+
+/* ползунок: при перетаскивании ручка становится линзой, сквозь неё видна дорожка */
+html[data-skin='liquid'] .sl-thumb { transition: transform .3s var(--spring), width .3s var(--spring), height .3s var(--spring), margin .3s var(--spring), border-radius .3s, background .2s; }
+html[data-skin='liquid'] .slider.drag .sl-thumb {
+  transform: none; width: 34px; height: 22px; margin: -11px 0 0 -17px; border-radius: calc(var(--r) * 0.458);
+  background: rgba(255,255,255,.12); -webkit-backdrop-filter: var(--lg, blur(1px)) brightness(1.15) saturate(1.5); backdrop-filter: var(--lg, blur(1px)) brightness(1.15) saturate(1.5);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.8), inset 0 -1px 1px rgba(255,255,255,.25), inset 0 0 0 .5px rgba(255,255,255,.5), 0 6px 16px -6px rgba(0,0,0,.5);
+}
+html[data-skin='liquid'] .sw::after { transition: transform .45s var(--spring), width .3s var(--spring), height .3s var(--spring), top .3s var(--spring), background .2s; }
+html[data-skin='liquid'] .sw:active::after { width: 30px; height: 24px; top: .5px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 1px #fff, inset 0 0 0 .5px rgba(255,255,255,.8), 0 3px 10px rgba(0,0,0,.3); }
+
+/* карточки скинов и обложки — без стекла: это содержимое, не навигация */
+html[data-skin='liquid'] .d-cover { box-shadow: 0 10px 22px -10px rgba(0,0,0,.7), inset 0 0 0 .5px rgba(255,255,255,.18); }
+
+/* мини-режим: спокойная плоская кнопка, без бусины — окно маленькое, глянец там шумит */
+html[data-skin='liquid'] #mini .play { background: var(--accent); box-shadow: inset 0 .5px 0 rgba(255,255,255,.35); }

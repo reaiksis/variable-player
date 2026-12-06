@@ -1,0 +1,32 @@
+{
+  "id": "liquid",
+  "name": "Жидкое стекло",
+  "hint": "Живые линзы: фон преломляется по кромке панелей",
+  "glass": true,
+  "ownColors": false,
+  "radius": 24,
+  "fonts": { "ui": "Manrope", "display": "\"Unbounded\", \"Manrope\", sans-serif" },
+  "preview": { "borderRadius": "12px", "boxShadow": "inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.18)" },
+  "palette": {
+    "dark": {
+      "fg": "255,255,255",
+      "surface": "rgba(255,255,255,.04)",
+      "surface2": "color-mix(in srgb, var(--base) 55%, rgba(255,255,255,.06))",
+      "field": "rgba(255,255,255,.07)",
+      "knob": "#ffffff",
+      "tipBg": "rgba(12,14,18,.92)", "tipFg": "#ffffff",
+      "danger": "#ff7b7b",
+      "shadow": "0 24px 50px -24px rgba(0,0,0,.65), 0 2px 8px rgba(0,0,0,.14)"
+    },
+    "light": {
+      "fg": "16,22,32",
+      "surface": "rgba(255,255,255,.22)",
+      "surface2": "rgba(255,255,255,.62)",
+      "field": "rgba(16,22,32,.06)",
+      "knob": "#ffffff",
+      "tipBg": "rgba(16,22,32,.9)", "tipFg": "#ffffff",
+      "danger": "#c62828",
+      "shadow": "0 24px 50px -26px rgba(30,50,90,.35), 0 2px 8px rgba(30,50,90,.08)"
+    }
+  }
+}

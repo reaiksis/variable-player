@@ -1,0 +1,53 @@
+{
+  "id": "win95",
+  "name": "Windows 95",
+  "hint": "Фаски, серые панели, синий заголовок",
+  "glass": false,
+  "ownColors": true,
+  "coverAccent": false,
+  "radius": 0,
+  "fonts": {
+    "ui": "\"MS Sans Serif\", Tahoma, Geneva, Verdana, \"Helvetica Neue\", Arial, sans-serif",
+    "display": "\"MS Sans Serif\", Tahoma, Geneva, Verdana, \"Helvetica Neue\", Arial, sans-serif"
+  },
+  "preview": {
+    "borderRadius": "0",
+    "boxShadow": "inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf"
+  },
+  "palette": {
+    "dark": {
+      "bg": "#0a3d3d",
+      "blobs": ["#0a3d3d", "#0a3d3d", "#0a3d3d"],
+      "accent": "#5cc8e8",
+      "accent2": "#8fdcf2",
+      "onAccent": "#06161c",
+      "fg": "238,238,238",
+      "surface": "#3a3a3a",
+      "surface2": "#3a3a3a",
+      "field": "#1e1e1e",
+      "line": "#262626",
+      "knob": "#3a3a3a",
+      "tipBg": "#1b1b1b",
+      "tipFg": "#f0f0f0",
+      "danger": "#ff8c82",
+      "shadow": "none"
+    },
+    "light": {
+      "bg": "#008080",
+      "blobs": ["#008080", "#008080", "#008080"],
+      "accent": "#000080",
+      "accent2": "#1084d0",
+      "onAccent": "#ffffff",
+      "fg": "0,0,0",
+      "surface": "#c0c0c0",
+      "surface2": "#c0c0c0",
+      "field": "#ffffff",
+      "line": "#808080",
+      "knob": "#c0c0c0",
+      "tipBg": "#ffffe1",
+      "tipFg": "#000000",
+      "danger": "#b00000",
+      "shadow": "none"
+    }
+  }
+}
